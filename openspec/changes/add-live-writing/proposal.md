@@ -13,6 +13,7 @@ Les apps de roleplay corrigent le slop après coup, ou pas du tout. Cette étape
 - Connecter n'importe quel provider en ligne, avec un modèle pour écrire et un petit modèle pour le reste.
 - Ajouter le mode HRP dans le champ de saisie.
 - Protéger l'app par un login, chiffrer les clés et héberger avec Docker.
+- Un suivi global des coûts, avec des limites, des alertes et des blocages.
 
 Hors périmètre : graphe de mémoire, fiches de personnages structurées, agents, images, import de skills, goût personnel, juge de paragraphe et calibrage (voir `add-skills-and-taste`). Une histoire a ici une seule fiche libre en Markdown.
 
@@ -22,9 +23,10 @@ Hors périmètre : graphe de mémoire, fiches de personnages structurées, agent
 
 - `story-writing`: histoires, chapitres, texte en continu, sauvegarde, reprise, variantes et export.
 - `live-unslop`: contrôle des phrases avant affichage, avec des règles modifiables.
-- `model-connections`: providers, clés, rôles des modèles, coûts et plafonds.
+- `model-connections`: providers, clés et rôles des modèles.
 - `out-of-story-mode`: questions, précisions et réglages hors de l'histoire.
 - `app-access`: login, protection des données et sauvegarde.
+- `cost-control`: suivi des dépenses, limites et blocages.
 
 ### Modified Capabilities
 
@@ -33,5 +35,5 @@ Aucune.
 ## Impact
 
 - Nouveau projet Next.js et PostgreSQL, avec Docker Compose, Caddy, un répartiteur et des sandbox Python.
-- Décisions à accepter avant de coder : ADR-0001, 0002, 0003, 0007, 0008 et 0010 à 0015.
+- Décisions à accepter avant de coder : ADR-0001, 0002, 0003, 0007, 0008, 0010 à 0015 et 0017.
 - Coût : le VPS et les appels aux modèles. Chaque coupure renvoie le contexte du chapitre.

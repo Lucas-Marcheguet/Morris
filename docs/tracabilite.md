@@ -30,6 +30,7 @@ Une ADR justifie une spec quand une exigence de cette spec applique la décision
 | SPEC-0022 | `game-mechanics` | `add-game-mechanics` | 0006, 0008, 0009, 0013, 0016 | Source d'une valeur, Résultat calculé avant l'écriture, Validation avant l'histoire |
 | SPEC-0023 | `book-export` | `add-book-export` | 0008 | Export EPUB et PDF |
 | SPEC-0024 | `calendar-and-places` | `add-story-memory` | 0004, 0006, 0013 | Repères de chaque scène, Temps écoulé, Repères donnés au rédacteur |
+| SPEC-0025 | `cost-control` | `add-live-writing` | 0012, 0017 | Toute dépense comptée, Blocage à la limite, Refus avant le dépassement |
 
 Les ADR-0001 et 0007 ne justifient aucune spec : une spec ne nomme ni bibliothèque ni base.
 

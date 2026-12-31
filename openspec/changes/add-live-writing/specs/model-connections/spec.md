@@ -9,7 +9,7 @@ justified_by: [ADR-0002, ADR-0012]
 
 ## Purpose
 
-Permet d'écrire avec n'importe quel provider en ligne, de changer de modèle à tout moment et de garder la main sur les dépenses.
+Permet d'écrire avec n'importe quel provider en ligne, et de changer de modèle à tout moment.
 
 ## ADDED Requirements
 
@@ -42,18 +42,6 @@ L'app MUST confier chaque tâche à un rôle, et chaque histoire MUST pouvoir ch
 #### Scenario: Changement de rédacteur
 - **WHEN** l'utilisateur change de rédacteur au milieu d'une histoire
 - **THEN** le chapitre suivant utilise le nouveau modèle avec le même contexte
-
-### Requirement: Dépense visible et plafonnée
-L'app MUST afficher les tokens de chaque chapitre, et leur coût estimé si le prix est connu. L'utilisateur MUST pouvoir fixer un plafond mensuel.
-
-#### Scenario: Plafond mensuel atteint
-- **WHEN** la dépense estimée du mois atteint le plafond
-- **THEN** l'app refuse de lancer un nouveau chapitre et propose de relever le plafond
-- **AND** le chapitre en cours se termine
-
-#### Scenario: Prix inconnu
-- **WHEN** le prix d'un modèle n'est pas renseigné
-- **THEN** l'app affiche les tokens et la mention « coût inconnu », sans inventer de montant
 
 ### Requirement: Panne d'un provider
 Quand un provider échoue, l'app MUST garder le texte accepté et permettre de continuer avec un autre modèle.

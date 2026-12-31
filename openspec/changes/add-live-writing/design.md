@@ -65,6 +65,11 @@ Au démarrage, la fonction `register` de `instrumentation.ts` marque « interrom
 
 Écarté : une interrogation de la base toutes les deux secondes, et Redis, qui ajoute un service pour une seule instance.
 
+### Compteur de dépense
+Une seule fonction du serveur appelle les providers. Avant l'appel, elle réserve le coût estimé dans une transaction, pour que deux appels ne prennent pas le même reste. Après l'appel, elle remplace la réservation par la consommation que le provider annonce. Si l'appel échoue sans chiffre, elle garde l'estimation.
+
+Les appels d'un chapitre commencé passent même au-delà de la limite.
+
 ### Contexte
 
 Ordre d'envoi, du plus stable au plus changeant, pour profiter du cache des providers :
@@ -140,6 +145,8 @@ La sandbox construit au début de chaque chapitre un index qui garde les suites 
 | `rules` | type, contenu, portée, origine (départ ou ajoutée), état actif |
 | `providers` | nom, type, adresse, clé chiffrée |
 | `models` | provider, nom du modèle, capacités mesurées, prix |
+| `usage` | date, histoire, fonction, modèle, quantité, coût estimé ou réservé |
+| `limits` | portée (app, histoire, provider), période, montant, seuil d'alerte |
 
 ### Sécurité
 
@@ -155,7 +162,7 @@ Next.js, React, AI SDK, PostgreSQL, Caddy, Drizzle, Vitest, Playwright. Côté v
 ## Risks / Trade-offs
 
 - [La reprise en streaming se comporte mal chez Mistral] → le groupe 1 la teste en premier. En cas d'échec, tous les modèles passent par la retouche.
-- [Caddy retient le flux] → vérifier à la tâche 7.3, et forcer l'envoi immédiat si besoin.
+- [Caddy retient le flux] → vérifier à la tâche 8.3, et forcer l'envoi immédiat si besoin.
 - [Le répartiteur est compromis] → il contrôle Docker : aucun port public, aucun code de skill, aucune option venant de l'appelant.
 - [L'aller-retour avec la sandbox retarde chaque phrase] → mesuré à la tâche 1.4.
 - [Le serveur redémarre pendant un chapitre] → les paragraphes sont en base, et un bouton « Continuer » reprend la suite.
