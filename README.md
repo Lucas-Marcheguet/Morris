@@ -66,6 +66,7 @@ Caddy demande alors le certificat HTTPS.
 
 ## Trouver une information
 
+- [Changelog](CHANGELOG.md)
 - [Structure du dépôt](docs/structure.md)
 - [Décisions](docs/adr/), et [leur lien avec les specs](docs/tracabilite.md)
 - [Specs des changements à venir](openspec/changes/)

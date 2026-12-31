@@ -21,11 +21,12 @@ Faites ces étapes dans l'ordre avant de dire que le travail est fini.
 
 1. Appliquez le skill `deslop` au code que vous avez touché.
 2. Appliquez le skill `unslop` à tout texte que vous avez touché : documentation, specs, commentaires, messages d'interface et réponses des modèles par défaut.
-3. Lancez `pnpm -C web check`. S'il échoue, corrigez la cause puis reprenez à l'étape 1.
+3. Si le changement se voit pour l'utilisateur ou le développeur, ajoutez-le à `CHANGELOG.md`, sous « Unreleased ».
+4. Lancez `pnpm -C web check`. S'il échoue, corrigez la cause puis reprenez à l'étape 1.
 
 ## Documentation
 
-Suivez le skill `technical-writing` (style Google, un mode Diátaxis par document). La documentation est en français, le code et les noms sont en anglais.
+Suivez le skill `technical-writing` (style Google, un mode Diátaxis par document). La documentation est en français, le code et les noms sont en anglais. `CHANGELOG.md` et les messages de commit sont en anglais, écrits en ASD-STE100 Simplified Technical English.
 
 ## Règles de code
 
