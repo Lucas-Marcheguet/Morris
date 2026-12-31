@@ -2,7 +2,7 @@
 id: ADR-0006
 type: adr
 name: Le modèle relève, le code décide
-status: proposed
+status: accepted
 ---
 
 # Le modèle relève, le code décide

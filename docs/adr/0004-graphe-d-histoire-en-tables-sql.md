@@ -2,7 +2,7 @@
 id: ADR-0004
 type: adr
 name: Garder le graphe de l'histoire dans des tables SQL
-status: proposed
+status: accepted
 ---
 
 # Garder le graphe de l'histoire dans des tables SQL

@@ -2,7 +2,7 @@
 id: ADR-0002
 type: adr
 name: Vérifier chaque phrase avant de l'afficher
-status: proposed
+status: accepted
 ---
 
 # Vérifier chaque phrase avant de l'afficher

@@ -1,0 +1,9 @@
+{
+  "version": "0.2",
+  "language": "fr,en",
+  "import": ["@cspell/dict-fr-fr/cspell-ext.json"],
+  "dictionaryDefinitions": [{ "name": "projet", "path": "./cspell-words.txt", "addWords": true }],
+  "dictionaries": ["projet"],
+  "useGitignore": true,
+  "ignorePaths": [".agents/**", ".git/**", "pnpm-lock.yaml", "**/uv.lock", "cspell-words.txt"]
+}

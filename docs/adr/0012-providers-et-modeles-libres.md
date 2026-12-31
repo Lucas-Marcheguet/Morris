@@ -2,7 +2,7 @@
 id: ADR-0012
 type: adr
 name: Choisir librement les providers et les modèles
-status: proposed
+status: accepted
 ---
 
 # Choisir librement les providers et les modèles

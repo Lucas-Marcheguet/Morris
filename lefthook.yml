@@ -1,0 +1,40 @@
+# Les hooks globaux (gitleaks, deps-check) tournent en plus de ceux-ci.
+pre-commit:
+  parallel: false
+  jobs:
+    - name: format
+      glob: "*.{ts,tsx,js,mjs,json,jsonc,css,yaml,yml,toml}"
+      exclude: ["pnpm-lock.yaml", "openspec/**", "docs/**", ".agents/**"]
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+
+    - name: python
+      glob: "*.py"
+      exclude: [".agents/**"]
+      run: uv run ruff check --fix {staged_files} && uv run ruff format {staged_files}
+      stage_fixed: true
+
+    - name: lint
+      glob: "*.{ts,tsx,js,mjs}"
+      exclude: [".agents/**"]
+      run: pnpm lint
+
+    - name: types
+      glob: "*.{ts,tsx}"
+      run: pnpm typecheck
+
+    - name: spelling
+      exclude: [".agents/**"]
+      run: pnpm exec cspell lint --no-progress --no-must-find-files --dot {staged_files}
+
+    - name: specs
+      glob: "{docs,openspec}/**"
+      run: pnpm check:docs
+
+commit-msg:
+  jobs:
+    - run: node scripts/check-commit-msg.ts {1}
+
+pre-push:
+  jobs:
+    - run: pnpm test

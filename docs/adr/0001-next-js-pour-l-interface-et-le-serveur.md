@@ -2,7 +2,7 @@
 id: ADR-0001
 type: adr
 name: Next.js pour l'interface et le serveur
-status: proposed
+status: accepted
 ---
 
 # Next.js pour l'interface et le serveur

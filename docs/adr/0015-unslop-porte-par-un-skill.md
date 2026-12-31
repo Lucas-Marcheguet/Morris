@@ -2,7 +2,7 @@
 id: ADR-0015
 type: adr
 name: Porter l'unslop par un skill
-status: proposed
+status: accepted
 ---
 
 # Porter l'unslop par un skill

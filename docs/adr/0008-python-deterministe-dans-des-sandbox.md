@@ -2,7 +2,7 @@
 id: ADR-0008
 type: adr
 name: Le Python déterministe tourne dans des sandbox
-status: proposed
+status: accepted
 ---
 
 # Le Python déterministe tourne dans des sandbox

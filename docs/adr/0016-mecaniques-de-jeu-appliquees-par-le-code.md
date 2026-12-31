@@ -2,7 +2,7 @@
 id: ADR-0016
 type: adr
 name: Le code applique les mécaniques de jeu
-status: proposed
+status: accepted
 ---
 
 # Le code applique les mécaniques de jeu

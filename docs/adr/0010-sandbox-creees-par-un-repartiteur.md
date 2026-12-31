@@ -2,7 +2,7 @@
 id: ADR-0010
 type: adr
 name: Des sandbox créées à la demande par un répartiteur
-status: proposed
+status: accepted
 ---
 
 # Des sandbox créées à la demande par un répartiteur

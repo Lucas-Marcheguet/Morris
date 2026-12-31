@@ -2,7 +2,7 @@
 id: ADR-0005
 type: adr
 name: Des idées en parallèle, une seule plume
-status: proposed
+status: accepted
 ---
 
 # Des idées en parallèle, une seule plume

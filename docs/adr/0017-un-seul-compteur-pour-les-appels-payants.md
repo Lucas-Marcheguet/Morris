@@ -2,7 +2,7 @@
 id: ADR-0017
 type: adr
 name: Un seul compteur pour les appels payants
-status: proposed
+status: accepted
 ---
 
 # Un seul compteur pour les appels payants
