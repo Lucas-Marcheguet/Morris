@@ -13,7 +13,7 @@ L'app s'utilise depuis l'ordinateur et le téléphone. Une génération doit con
 
 ## Decision
 
-L'app est un projet Next.js unique (App Router, interface React, serveur Node). Elle tourne avec Docker Compose sur un VPS, dans un processus permanent. Un reverse proxy fait le HTTPS. Aucune fonction serverless.
+L'app est un projet Next.js unique (App Router, interface React, serveur Node). Elle tourne avec Docker Compose sur un VPS, dans un processus permanent. Caddy fait le HTTPS. Le choix du fournisseur est libre, et l'app ne dépend d'aucun de ses services. Aucune fonction serverless.
 
 Écarté : Vercel, Cloudflare Workers et Nuxt.
 

@@ -67,7 +67,7 @@
 
 - [ ] 9.1 Rendre l'app installable, et vérifier sur iPhone ou Android à 360 px avec le clavier ouvert
 - [ ] 9.2 Ajouter la sauvegarde et la restauration, et vérifier l'aller-retour sur une base vide
-- [ ] 9.3 Déployer avec Docker Compose et HTTPS sur le VPS, et vérifier que le texte arrive en continu à travers le proxy et que la base n'est pas joignable depuis Internet
+- [ ] 9.3 Déployer avec Docker Compose et Caddy en HTTPS sur le VPS, et vérifier que le texte arrive en continu à travers Caddy et que la base n'est pas joignable depuis Internet
 - [ ] 9.4 Écrire deux chapitres de bout en bout sur la version déployée, un depuis l'ordinateur et un depuis le téléphone, et noter les défauts
 
 ## Workflow follow-up

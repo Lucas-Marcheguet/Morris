@@ -120,12 +120,12 @@ Un index garde les suites de quatre mots porteurs de sens, réduits à leur raci
 
 ### Dépendances
 
-Next.js, React, AI SDK, PostgreSQL, Drizzle, RE2 en WebAssembly, Vitest, Playwright. `deps-check` tourne avant chaque envoi.
+Next.js, React, AI SDK, PostgreSQL, Caddy, Drizzle, RE2 en WebAssembly, Vitest, Playwright. `deps-check` tourne avant chaque envoi.
 
 ## Risks / Trade-offs
 
 - [La reprise en streaming se comporte mal chez Mistral] → le groupe 1 la teste en premier. En cas d'échec, tous les modèles passent par la retouche.
-- [Le reverse proxy retient le flux] → désactiver son tampon, et le vérifier à la tâche 9.3.
+- [Caddy retient le flux] → vérifier à la tâche 9.3, et forcer l'envoi immédiat si besoin.
 - [Le serveur redémarre pendant un chapitre] → les paragraphes sont en base, et un bouton « Continuer » reprend la suite.
 - [Le VPS est perdu] → sauvegarde téléchargeable, à garder hors du serveur.
 - [L'app est exposée sur Internet] → login, limite d'essais, base sans port public.
@@ -139,6 +139,4 @@ Aucune donnée à migrer. Pour revenir en arrière, redéployer la version préc
 
 ## Open Questions
 
-- Quel reverse proxy pour le HTTPS ? Caddy est proposé.
-- Quel fournisseur de VPS ?
 - Le seuil de 3 s pour le juge est-il agréable à l'usage ? C'est un réglage, sans effet sur l'architecture.
