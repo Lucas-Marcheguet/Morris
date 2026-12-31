@@ -66,17 +66,6 @@ Quand un ancien chapitre, un fait ou une branche change, l'app MUST relancer les
 - **WHEN** l'utilisateur modifie le chapitre 6 et que le chapitre 11 le contredit maintenant
 - **THEN** l'app signale le chapitre 11, sans répéter les échecs déjà connus
 
-### Requirement: Calendrier de l'histoire
-Chaque scène MUST avoir une date ou un ordre dans le temps, précis ou approximatif. L'app MUST signaler deux scènes incompatibles.
-
-#### Scenario: Deux lieux à la fois
-- **WHEN** un personnage est dans deux villes à la même heure
-- **THEN** l'app signale l'incompatibilité avec les deux passages
-
-#### Scenario: Date floue
-- **WHEN** un chapitre dit seulement « quelques jours plus tard »
-- **THEN** l'app garde l'ordre des scènes, sans inventer de date ni signaler d'erreur
-
 ### Requirement: Banc d'essai de l'écriture
 L'utilisateur MUST pouvoir choisir des dictées de référence et les rejouer après un changement de modèle, de skill ou de règle. L'app MUST comparer les faits contredits, les phrases refusées et le coût, sans donner de note de qualité.
 

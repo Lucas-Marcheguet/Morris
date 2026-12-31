@@ -29,6 +29,7 @@ Une ADR justifie une spec quand une exigence de cette spec applique la décision
 | SPEC-0021 | `style-dashboard` | `add-story-memory` | 0006, 0008 | Voix comparées, Tableau à côté des fiches |
 | SPEC-0022 | `game-mechanics` | `add-game-mechanics` | 0006, 0009 | Résultat calculé avant l'écriture, Validation avant l'histoire |
 | SPEC-0023 | `book-export` | `add-book-export` | 0008 | Export EPUB et PDF |
+| SPEC-0024 | `calendar-and-places` | `add-story-memory` | 0004, 0006, 0008 | Repères de chaque scène, Temps écoulé, Fiches de lieux |
 
 ## Liens ajoutés par un changement suivant
 

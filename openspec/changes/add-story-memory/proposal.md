@@ -14,10 +14,11 @@ Après quelques dizaines de chapitres, l'histoire ne tient plus dans le contexte
 - Des tests de non-régression de l'histoire, et un banc d'essai pour les changements de modèle ou de skill.
 - Des tests d'univers : une règle décrite en HRP devient un test Python, lu et validé avant de tourner.
 - Un tableau de style à côté des fiches : tournures, rythme et voix des personnages.
+- Un calendrier et des fiches de lieux : dates, heures, anniversaires, rendez-vous et trajets.
 - Un skill `vie-hors-champ`, lancé à la demande, qui part des intrigues existantes d'un personnage.
 - Le HRP peut consulter le graphe, modifier une fiche et corriger le passé.
 
-Hors périmètre : agents qui préparent la scène, contrôle de continuité pendant l'écriture, images.
+Hors périmètre : agents qui préparent la scène, contrôle de continuité pendant l'écriture, images, calendriers inventés, cartes dessinées et service de cartes.
 
 ## Capabilities
 
@@ -26,9 +27,10 @@ Hors périmètre : agents qui préparent la scène, contrôle de continuité pen
 - `character-sheets`: fiches, voix et état des personnages au fil des chapitres.
 - `story-graph`: choix, conséquences, secrets et indices, avec leur source.
 - `memory-compaction`: résumés par niveaux, choix de ce que le rédacteur relit et rappel à la reprise.
-- `story-checks`: tests de non-régression, calendrier et banc d'essai.
+- `story-checks`: tests de non-régression et banc d'essai.
 - `offscreen-life`: ce que vit un personnage absent, à la demande.
 - `style-dashboard`: habitudes d'écriture et voix comparées.
+- `calendar-and-places`: dates, heures, âges, rendez-vous, lieux et trajets.
 
 ### Modified Capabilities
 
