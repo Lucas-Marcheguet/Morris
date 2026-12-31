@@ -31,6 +31,21 @@ Une mécanique MUST NOT s'appliquer à une histoire avant que l'utilisateur l'ai
 - **WHEN** l'agent modifie une mécanique active
 - **THEN** l'ancienne version reste active jusqu'à la validation de la nouvelle
 
+### Requirement: Source d'une valeur
+Chaque valeur d'une mécanique MUST pouvoir venir d'un dé, de l'utilisateur ou de l'IA : le dé est facultatif. L'utilisateur MUST pouvoir fixer une source par défaut et la changer au moment de décider. Une valeur de l'IA MUST respecter les limites de la mécanique.
+
+#### Scenario: Valeur choisie par l'utilisateur
+- **WHEN** l'utilisateur fixe lui-même les dégâts au lieu de lancer le dé
+- **THEN** la mécanique applique cette valeur et met l'état à jour
+
+#### Scenario: Valeur choisie par l'IA
+- **WHEN** la source d'une valeur est l'IA
+- **THEN** l'app montre la valeur et sa raison, et l'utilisateur peut la remplacer
+
+#### Scenario: Hors limites
+- **WHEN** l'IA propose une valeur hors des limites
+- **THEN** l'app la refuse et en demande une autre
+
 ### Requirement: Résultat calculé avant l'écriture
 L'app MUST calculer le résultat avant le chapitre et le donner au rédacteur. Quand la dictée fixe elle-même le résultat, la dictée MUST l'emporter.
 
@@ -42,8 +57,8 @@ L'app MUST calculer le résultat avant le chapitre et le donner au rédacteur. Q
 - **WHEN** une mécanique active ne répond pas
 - **THEN** l'app le dit avant d'écrire et propose de continuer sans elle
 
-### Requirement: Hasard non rejoué
-Régénérer un chapitre MUST garder les mêmes tirages. L'utilisateur MUST pouvoir demander explicitement un nouveau tirage.
+### Requirement: Valeurs conservées
+Régénérer un chapitre MUST garder les mêmes valeurs, quelle que soit leur source. L'utilisateur MUST pouvoir demander explicitement de les changer.
 
 #### Scenario: Nouvelle variante
 - **WHEN** l'utilisateur régénère un chapitre où le jet a échoué
