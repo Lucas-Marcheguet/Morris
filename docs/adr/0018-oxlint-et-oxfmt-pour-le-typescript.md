@@ -2,7 +2,7 @@
 id: ADR-0018
 type: adr
 name: Oxlint et Oxfmt pour le TypeScript
-status: proposed
+status: accepted
 ---
 
 # Oxlint et Oxfmt pour le TypeScript

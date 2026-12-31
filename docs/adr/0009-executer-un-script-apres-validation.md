@@ -2,7 +2,7 @@
 id: ADR-0009
 type: adr
 name: Exécuter un script sur l'histoire après validation
-status: proposed
+status: accepted
 ---
 
 # Exécuter un script sur l'histoire après validation
