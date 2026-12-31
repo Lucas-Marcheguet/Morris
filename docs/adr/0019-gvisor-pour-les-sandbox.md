@@ -2,7 +2,7 @@
 id: ADR-0019
 type: adr
 name: Isoler les sandbox avec gVisor
-status: proposed
+status: accepted
 ---
 
 # Isoler les sandbox avec gVisor
