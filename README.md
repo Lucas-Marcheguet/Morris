@@ -17,7 +17,7 @@ Puis installez les dépendances. La commande installe aussi les hooks Git.
 
 ```bash
 corepack enable pnpm
-pnpm install
+pnpm -C web install
 cp .env.example .env
 ```
 
@@ -39,7 +39,7 @@ Lancez la base seule, puis le serveur de développement :
 
 ```bash
 docker compose -f compose.yaml -f compose.dev.yaml up -d --wait db
-pnpm dev
+pnpm -C web dev
 ```
 
 Ouvrez <http://localhost:3000>.
@@ -47,7 +47,7 @@ Ouvrez <http://localhost:3000>.
 ## Vérifier un changement
 
 ```bash
-pnpm check
+pnpm -C web check
 ```
 
 La commande vérifie le format, le lint, les types, l'orthographe, les tests, le fichier Compose et les specs. Si `cspell` refuse un mot correct, ajoutez-le à `cspell-words.txt`.

@@ -1,42 +1,87 @@
+# lefthook is installed with the JavaScript tools.
+lefthook: pnpm -C web exec lefthook
+
 # The global hooks (gitleaks, deps-check) run in addition to these.
 pre-commit:
   parallel: false
   jobs:
     - name: format
-      glob: "*.{ts,tsx,js,mjs,json,jsonc,css,yaml,yml,toml}"
-      exclude: ["pnpm-lock.yaml", "openspec/**", "docs/**", ".agents/**"]
+      root: web/
+      glob: "*.{ts,tsx,js,mjs,json,jsonc,css,yaml,yml}"
+      exclude: ["pnpm-lock.yaml"]
       run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
+
+    - name: lint
+      root: web/
+      glob: "*.{ts,tsx,js,mjs}"
+      run: pnpm lint
+
+    - name: types
+      root: web/
+      glob: "*.{ts,tsx}"
+      run: pnpm typecheck
 
     - name: python
       glob: "*.py"
       exclude: [".agents/**"]
-      run: uv run ruff check --fix {staged_files} && uv run ruff format {staged_files}
+      run: >
+        uv run --project services ruff check --config services/pyproject.toml --fix {staged_files}
+        && uv run --project services ruff format --config services/pyproject.toml {staged_files}
       stage_fixed: true
-
-    - name: lint
-      glob: "*.{ts,tsx,js,mjs}"
-      exclude: [".agents/**"]
-      run: pnpm lint
-
-    - name: types
-      glob: "*.{ts,tsx}"
-      run: pnpm typecheck
 
     - name: spelling
       exclude: [".agents/**"]
-      run: pnpm exec cspell lint --no-progress --no-must-find-files --dot {staged_files}
+      run: >
+        web/node_modules/.bin/cspell lint --config cspell.json --no-progress --no-must-find-files
+        --dot {staged_files}
 
     - name: specs
       glob: "{docs,openspec}/**"
-      run: pnpm check:docs
+      run: openspec validate --all --strict && sara check && adr-check
 
 commit-msg:
   jobs:
-    - run: node scripts/check-commit-msg.ts {1}
+    - run: node web/scripts/check-commit-msg.ts {1}
 
 pre-push:
   jobs:
-    - run: pnpm test
-    - run: pnpm test:py
-    - run: pnpm check:compose
+    - name: web tests
+      root: web/
+      run: pnpm test
+    - name: python tests
+      root: services/
+      run: uv run pytest
+    - name: compose
+      run: docker compose --env-file .env.example config --quiet
+
+# Everything, on every file: `pnpm -C web check`, and later the CI.
+check:
+  jobs:
+    - name: format
+      root: web/
+      run: pnpm format:check
+    - name: lint
+      root: web/
+      run: pnpm lint
+    - name: types
+      root: web/
+      run: pnpm typecheck
+    - name: web tests
+      root: web/
+      run: pnpm test
+    - name: python lint
+      root: services/
+      run: >
+        uv run ruff check --config pyproject.toml . ../skills
+        && uv run ruff format --check --config pyproject.toml . ../skills
+    - name: python tests
+      root: services/
+      run: uv run pytest
+    - name: spelling
+      root: web/
+      run: pnpm spell
+    - name: compose
+      run: docker compose --env-file .env.example config --quiet
+    - name: specs
+      run: openspec validate --all --strict && sara check && adr-check
