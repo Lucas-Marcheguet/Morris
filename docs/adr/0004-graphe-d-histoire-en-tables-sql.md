@@ -15,11 +15,9 @@ La mémoire doit relier les choix, leurs conséquences, les secrets et les indic
 
 ## Decision
 
-Le graphe tient dans deux tables, nœuds et liens, dans la base SQLite de l'app (Turso en ligne, fichier local en Docker). La recherche par le sens utilise les vecteurs de cette même base. Les liens sont suivis sur deux pas au maximum.
+Le graphe tient dans deux tables, nœuds et liens, dans la base PostgreSQL de l'app. La recherche par le sens utilise pgvector dans cette même base. Les liens sont suivis sur deux pas au maximum.
 
 Le modèle de Topo-Narrator sert de base : mêmes types de liens, même sens et mêmes règles d'extraction. Nous le portons en TypeScript et ajoutons les choix, les secrets, « su par » et les conditions. Son code n'est pas une dépendance.
-
-Supabase a été écarté, car ses projets gratuits se mettent en pause après une semaine sans activité.
 
 ## Consequences
 

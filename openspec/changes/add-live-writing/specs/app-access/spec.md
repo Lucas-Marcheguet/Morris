@@ -9,7 +9,7 @@ justified_by: [ADR-0001]
 
 ## Purpose
 
-Réserve l'app à son propriétaire, protège ses clés et ses textes, et garantit qu'il peut continuer à écrire si l'hébergeur bloque l'app.
+Réserve l'app à son propriétaire, protège ses clés et ses textes, et lui permet de les sauvegarder.
 
 ## ADDED Requirements
 
@@ -32,7 +32,7 @@ L'app MUST chiffrer les clés des providers dans la base. Elle MUST NOT les renv
 - **THEN** l'app montre seulement les quatre derniers caractères de la clé
 
 ### Requirement: Adresses internes refusées
-En version hébergée, l'app MUST refuser un provider ou un import qui pointe vers une adresse locale ou privée, même après une redirection.
+L'app MUST refuser un provider ou un import qui pointe vers une adresse locale ou privée, même après une redirection.
 
 #### Scenario: Redirection vers une adresse privée
 - **WHEN** l'adresse d'un provider redirige vers `169.254.169.254`
@@ -59,17 +59,3 @@ L'app MUST exporter toutes les données dans un fichier et les restaurer dans un
 - **WHEN** l'utilisateur importe sa sauvegarde dans une installation vide
 - **THEN** il retrouve ses histoires, variantes, skills, règles et notes HRP
 - **AND** l'app lui demande de saisir ses clés à nouveau
-
-### Requirement: Version de secours
-L'app MUST pouvoir tourner hors de l'hébergeur principal avec les mêmes fonctions, sur la même base ou à partir d'une sauvegarde.
-
-#### Scenario: Hébergeur bloqué
-- **WHEN** l'hébergeur suspend l'app et que l'utilisateur lance la version de secours sur la même base
-- **THEN** il peut continuer sa dernière histoire
-
-### Requirement: Alerte de quota
-L'app MUST estimer sa consommation mensuelle chez l'hébergeur et prévenir à 80 % de la limite configurée.
-
-#### Scenario: Seuil dépassé
-- **WHEN** l'estimation atteint 80 % de la limite
-- **THEN** l'app affiche une alerte avec la date de remise à zéro

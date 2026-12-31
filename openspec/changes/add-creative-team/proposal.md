@@ -35,5 +35,4 @@ Hors périmètre : débat entre agents, chapitre écrit à plusieurs mains, note
 - Dépend de `add-story-memory`, archivé.
 - Décision à accepter : ADR-0005.
 - Consommation estimée, pour un contexte de 20 000 tokens et un chapitre de 2 000 : environ 3 fois plus de tokens en rythme Direct, et 4 à 5 fois plus en rythme Soigné. Le cache des providers peut réduire cet écart.
-- En rythme Soigné, un chapitre peut dépasser la durée d'une requête : le design devra découper le travail en étapes enregistrées.
 - `design.md` et `tasks.md` seront écrits après l'étape 2.

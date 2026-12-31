@@ -13,7 +13,7 @@ Les apps de roleplay existantes corrigent le slop après coup, ou pas du tout, e
 - Importer des skills `SKILL.md` depuis GitHub et les convertir en règles à valider.
 - Connecter n'importe quel provider en ligne, avec un modèle pour écrire et un petit modèle pour le reste.
 - Ajouter le mode HRP dans le champ de saisie.
-- Protéger l'app par un login, chiffrer les clés et prévoir une version Docker.
+- Protéger l'app par un login, chiffrer les clés et héberger avec Docker.
 
 Hors périmètre : graphe de mémoire, fiches de personnages structurées, agents, images. Une histoire a ici une seule fiche libre en Markdown.
 
@@ -27,7 +27,7 @@ Hors périmètre : graphe de mémoire, fiches de personnages structurées, agent
 - `skill-library`: import, mise à jour et usage des skills de la communauté.
 - `model-connections`: providers, clés, rôles des modèles, coûts et plafonds.
 - `out-of-story-mode`: questions, précisions et réglages hors de l'histoire.
-- `app-access`: login, protection des données, sauvegarde et version de secours.
+- `app-access`: login, protection des données et sauvegarde.
 
 ### Modified Capabilities
 
@@ -35,6 +35,6 @@ Aucune.
 
 ## Impact
 
-- Nouveau projet Nuxt, base Turso, déploiement Vercel et image Docker.
-- Décisions à accepter avant de coder : ADR-0001, ADR-0002 et ADR-0003.
-- Coût : seulement les appels aux modèles. Chaque coupure renvoie le contexte du chapitre.
+- Nouveau projet Next.js, base PostgreSQL, Docker Compose sur un VPS.
+- Décisions à accepter avant de coder : ADR-0001, ADR-0002, ADR-0003 et ADR-0007.
+- Coût : le VPS et les appels aux modèles. Chaque coupure renvoie le contexte du chapitre.

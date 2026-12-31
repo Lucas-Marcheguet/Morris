@@ -4,8 +4,7 @@
 
 Projet neuf. Les contraintes qui pèsent sur l'architecture :
 
-- une fonction Vercel dure 300 s au maximum, et l'offre gratuite inclut 4 h de calcul et 360 Go-heures de mémoire par mois ;
-- l'attente d'un modèle ne compte pas dans le calcul, mais compte dans la mémoire ;
+- l'app tourne avec Docker sur un VPS, dans un processus permanent ;
 - le téléphone peut couper la connexion à tout moment ;
 - certains modèles continuent un texte commencé (Mistral, DeepSeek), d'autres non (Claude depuis la 4.6).
 
@@ -16,13 +15,14 @@ Un prototype avec un faux modèle a coupé et repris deux phrases fautives. La v
 **Goals:**
 
 - Une seule boucle d'écriture, côté serveur, par laquelle passeront aussi les contrôles des étapes suivantes.
-- Aucun texte perdu, quelle que soit la coupure.
-- Le même code sur Vercel et dans Docker.
+- Aucun paragraphe accepté perdu, quelle que soit la coupure.
+- Une génération qui ne dépend d'aucun navigateur.
 
 **Non-Goals:**
 
 - Plusieurs utilisateurs ou des droits d'accès.
-- Des modèles de texte locaux depuis la version hébergée.
+- Plusieurs instances de l'app.
+- Des modèles de texte locaux.
 - Une mémoire au-delà des chapitres récents.
 
 ## Decisions
@@ -51,19 +51,19 @@ Avec le juge actif, le texte s'affiche par paragraphes. Sans lui, il s'affiche p
 - **Retouche :** le petit modèle reçoit les deux phrases précédentes, la phrase refusée et la raison. Le flux principal reste dans le tampon.
 - Une phrase de remplacement refusée compte dans le plafond.
 
-### Déconnexion sans file d'attente externe
+### Génération en tâche de fond
 
-La fonction Vercel continue après une déconnexion, car l'annulation des requêtes est une option à activer. L'app ne l'active pas. Chaque paragraphe accepté est écrit en base. Au retour, le navigateur lit le chapitre en base, puis interroge l'état toutes les deux secondes jusqu'à la fin.
+La boucle tourne dans le processus du serveur, sans lien avec la requête qui l'a lancée. Le serveur garde en mémoire, pour chaque chapitre en cours, le texte accepté. Un navigateur qui s'abonne reçoit ce texte, puis la suite en direct. Plusieurs appareils peuvent suivre le même chapitre.
 
-Le bouton « Arrêter » écrit une demande d'arrêt en base, que la boucle lit au plus une fois par seconde. Les consignes HRP envoyées pendant l'écriture passent par le même canal.
+Cette mémoire est posée sur `globalThis`, car Next.js peut charger un même module plusieurs fois.
 
-Écarté : Redis et les flux reprenables de l'AI SDK. Ils rendent la reprise plus fluide, mais ajoutent un service à héberger.
+Chaque paragraphe accepté est aussi écrit en base. Quand le chapitre est terminé, le navigateur le lit en base et la mémoire est libérée.
 
-### Limite de 300 s
+Le bouton « Arrêter » et les consignes HRP envoyées pendant l'écriture vont directement à la boucle.
 
-La boucle s'arrête à la fin d'une phrase après 270 s et marque le chapitre `to_continue`. Le navigateur relance la suite. S'il est absent, le chapitre attend son retour.
+Au démarrage, la fonction `register` de `instrumentation.ts` marque « interrompu » tout chapitre resté en cours et propose de le continuer.
 
-Un chapitre en cours porte un signe de vie, mis à jour toutes les 10 s. Sans signe de vie depuis 45 s, il est considéré comme interrompu, ce qui évite de bloquer l'histoire.
+Écarté : une interrogation de la base toutes les deux secondes, et Redis, qui ajoute un service pour une seule instance.
 
 ### Contexte
 
@@ -101,7 +101,7 @@ Un index garde les suites de quatre mots porteurs de sens, réduits à leur raci
 | `stories` | titre, fiche, réglages |
 | `story_models` | un modèle par rôle ; deux rôles à cette étape, d'autres avec l'équipe artistique |
 | `messages` | type `story` ou `ooc` (`image` plus tard), texte, échange HRP parent |
-| `chapters` | dictée, variante choisie, état, signe de vie |
+| `chapters` | dictée, variante choisie, état |
 | `variants` | texte, modèle, tokens, coût estimé |
 | `rejections` | phrase refusée, règle, remplacement |
 | `directives` | consigne, portée, état actif |
@@ -110,32 +110,35 @@ Un index garde les suites de quatre mots porteurs de sens, réduits à leur raci
 | `phrase_index` | suites de mots déjà utilisées, avec leur chapitre |
 | `taste` | extraits modèles et réactions, avec leur passage |
 | `connections` | provider, adresse, clé chiffrée, capacités mesurées |
-| `signals` | demandes d'arrêt et consignes en cours d'écriture |
 
 ### Sécurité
 
-- Login propre à l'app : un mot de passe haché dans les variables d'environnement et une session dans un cookie `HttpOnly`, `Secure`, `SameSite=Strict`. La protection de Vercel s'ajoute devant, sans la remplacer.
+- Login propre à l'app : un mot de passe haché dans les variables d'environnement et une session dans un cookie `HttpOnly`, `Secure`, `SameSite=Strict`.
 - Clés chiffrées en AES-256-GCM. La clé maîtresse reste dans les variables d'environnement.
-- Adresses sortantes en HTTPS seulement. L'adresse IP est contrôlée après la résolution DNS et à chaque redirection. Docker peut autoriser des adresses locales par une variable.
+- Adresses sortantes en HTTPS seulement. L'adresse IP est contrôlée après la résolution DNS et à chaque redirection.
 - Un skill ou un chapitre ne donne aucun pouvoir à un modèle : les modèles de cette étape n'ont aucun outil. Un changement HRP est une proposition que l'app applique après validation.
 
 ### Dépendances
 
-Nuxt, AI SDK, client libSQL, Drizzle, RE2 en WebAssembly, Vitest, Playwright. `deps-check` tourne avant chaque envoi.
+Next.js, React, AI SDK, PostgreSQL, Drizzle, RE2 en WebAssembly, Vitest, Playwright. `deps-check` tourne avant chaque envoi.
 
 ## Risks / Trade-offs
 
 - [La reprise en streaming se comporte mal chez Mistral] → le groupe 1 la teste en premier. En cas d'échec, tous les modèles passent par la retouche.
-- [La fonction s'arrête quand même à la déconnexion] → testé dans le groupe 1. En cas d'échec, ajouter un flux reprenable avec Redis.
+- [Le reverse proxy retient le flux] → désactiver son tampon, et le vérifier à la tâche 9.3.
+- [Le serveur redémarre pendant un chapitre] → les paragraphes sont en base, et un bouton « Continuer » reprend la suite.
+- [Le VPS est perdu] → sauvegarde téléchargeable, à garder hors du serveur.
+- [L'app est exposée sur Internet] → login, limite d'essais, base sans port public.
 - [Les coupures coûtent cher sur un long contexte] → plafond de 4, ordre stable du contexte, coût affiché par chapitre.
 - [Trop de règles appauvrissent le texte] → validation règle par règle, journal des refus, bouton pour remettre l'original.
 - [Un skill anglais donne des règles inutiles en français] → la conversion écarte les expressions anglaises et le signale.
-- [Le login de Vercel gêne l'installation sur téléphone] → le login de l'app suffit. La protection de Vercel peut rester limitée aux préversions.
 
 ## Migration Plan
 
-Aucune donnée à migrer. Déployer d'abord la route de test du groupe 1. Pour revenir en arrière, redéployer la version précédente : les migrations de base de cette étape ne font qu'ajouter des tables ou des colonnes.
+Aucune donnée à migrer. Pour revenir en arrière, redéployer la version précédente : les migrations de base de cette étape ne font qu'ajouter des tables ou des colonnes.
 
 ## Open Questions
 
+- Quel reverse proxy pour le HTTPS ? Caddy est proposé.
+- Quel fournisseur de VPS ?
 - Le seuil de 3 s pour le juge est-il agréable à l'usage ? C'est un réglage, sans effet sur l'architecture.

@@ -5,8 +5,8 @@ context: |
   App web personnelle pour écrire des histoires interactives avec une IA. Un seul utilisateur.
   Rédiger les artefacts en français. Garder en anglais les mots attendus par OpenSpec
   (Requirement, Scenario, WHEN, THEN, MUST, SHALL).
-  Hébergement gratuit sur Vercel (offre Hobby), avec une version Docker de secours.
-  Une fonction Vercel dure 300 s au maximum : toute génération doit pouvoir s'arrêter et reprendre.
+  Hébergement sur un VPS avec Docker Compose : app Next.js et PostgreSQL. Aucune fonction serverless.
+  La génération tourne en tâche de fond sur le serveur et continue sans navigateur.
   Les histoires sont en français. Les dialogues utilisent le tiret cadratin.
   Vocabulaire : « histoire » (le texte), « HRP » (hors de l'histoire), « rédacteur » (le modèle
   qui écrit), « petit modèle » (celui qui juge, résume et répond en HRP), « équipe » (plusieurs

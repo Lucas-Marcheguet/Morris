@@ -53,17 +53,21 @@ L'app MUST continuer le chapitre quand l'appareil se déconnecte, et afficher l'
 - **WHEN** l'utilisateur verrouille son téléphone pendant un chapitre, puis revient une minute plus tard
 - **THEN** l'app affiche le texte écrit entre-temps et la suite continue d'arriver
 
+#### Scenario: Changement d'appareil
+- **WHEN** l'utilisateur lance un chapitre sur son ordinateur, puis ouvre l'histoire sur son téléphone
+- **THEN** le téléphone affiche le texte déjà écrit et reçoit la suite
+
 ### Requirement: Arrêt et suite d'un chapitre
-L'utilisateur MUST pouvoir arrêter un chapitre, puis le faire continuer. L'app MUST continuer toute seule un chapitre coupé par la durée maximale d'une requête.
+L'utilisateur MUST pouvoir arrêter un chapitre, puis le faire continuer. Un chapitre interrompu par un redémarrage du serveur MUST pouvoir être continué.
 
 #### Scenario: Arrêt volontaire
 - **WHEN** l'utilisateur touche « Arrêter »
 - **THEN** l'appel au modèle s'arrête et le texte accepté est gardé
 - **AND** un bouton « Continuer » apparaît
 
-#### Scenario: Durée maximale atteinte
-- **WHEN** un chapitre approche de la durée maximale d'une requête
-- **THEN** l'app s'arrête à la fin d'une phrase et relance la suite sans action de l'utilisateur
+#### Scenario: Serveur redémarré
+- **WHEN** le serveur redémarre pendant un chapitre
+- **THEN** les paragraphes enregistrés sont gardés et un bouton « Continuer » apparaît
 
 ### Requirement: Variantes d'un chapitre
 L'app MUST garder les versions précédentes quand un chapitre est régénéré, et utiliser seulement la version choisie pour la suite.
