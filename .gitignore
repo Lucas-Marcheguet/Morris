@@ -17,3 +17,5 @@ __pycache__/
 
 .codegraph/
 .DS_Store
+
+.build/
