@@ -11,4 +11,4 @@ This file lists the notable changes to Morris. It uses the [Keep a Changelog](ht
 - A first Next.js app with a home page.
 - A Docker Compose stack: Caddy, PostgreSQL with pgvector, a dispatcher, a Docker socket proxy and a sandbox image. The dispatcher and the sandbox only answer `/health`.
 - A README and a description of the repository layout.
-- A proposed decision to isolate the sandboxes with gVisor (ADR-0019), and the `SANDBOX_RUNTIME` variable. The dispatcher does not use this variable.
+- A decision to isolate the sandboxes with gVisor (ADR-0019), and the `SANDBOX_RUNTIME` variable. The dispatcher does not use this variable.
