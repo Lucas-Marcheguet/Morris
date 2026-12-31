@@ -8,11 +8,12 @@ Un rédacteur donne volontiers raison au joueur et oublie ce qu'il a perdu. Quan
 
 - Des mécaniques de jeu : inventaire, argent, blessures, jauges.
 - Des valeurs choisies au dé, par l'utilisateur ou par l'IA.
+- Un dé animé, que le joueur lance d'un clic. L'IA choisit le nombre de faces, et le joueur peut le changer.
 - Un agent qui écrit une mécanique à partir d'une description, l'essaie dans une sandbox et la corrige avant de la proposer.
 - Des résultats calculés avant l'écriture, puis racontés par le rédacteur.
 - Des mécaniques partagées sous forme de skills.
 
-Hors périmètre : jeu à plusieurs, combats en temps réel, interface graphique de jeu.
+Hors périmètre : jeu à plusieurs, combats en temps réel, interface graphique de jeu autre que le dé.
 
 ## Capabilities
 
