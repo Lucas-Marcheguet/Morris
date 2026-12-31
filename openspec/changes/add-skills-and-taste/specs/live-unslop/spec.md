@@ -31,3 +31,10 @@ L'utilisateur MUST pouvoir donner des chapitres qu'il aime et d'autres qu'il tro
 #### Scenario: Trop peu de textes
 - **WHEN** l'utilisateur a donné moins de deux chapitres par groupe
 - **THEN** l'app affiche les résultats sans faire de recommandation
+
+### Requirement: Essai à blanc d'une règle
+Avant d'activer une règle, l'utilisateur MUST pouvoir voir ce qu'elle aurait refusé dans les chapitres déjà écrits. L'essai MUST NOT modifier un chapitre.
+
+#### Scenario: Fausse alerte visible
+- **WHEN** l'utilisateur essaie une règle avant de l'activer
+- **THEN** l'app montre les phrases qu'elle aurait refusées, avec leur chapitre

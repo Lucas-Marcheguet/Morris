@@ -66,4 +66,4 @@
 
 - Accepter ADR-0001, ADR-0002, ADR-0003, ADR-0007, ADR-0008 et ADR-0010 avant de commencer.
 - Après l'archivage, reporter les en-têtes selon `docs/tracabilite.md`, puis lancer `sara check` et `adr-check`.
-- Relire les changements `add-skills-and-taste`, `add-story-memory`, `add-creative-team`, `add-scene-images` et `add-voice` avec ce que cette étape a appris.
+- Relire les changements `add-skills-and-taste`, `add-story-memory`, `add-creative-team`, `add-scene-images`, `add-voice`, `add-game-mechanics` et `add-book-export` avec ce que cette étape a appris.

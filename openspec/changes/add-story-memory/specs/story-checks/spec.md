@@ -2,7 +2,7 @@
 id: SPEC-0011
 type: spec
 name: Vérifications de l'histoire
-justified_by: [ADR-0006]
+justified_by: [ADR-0006, ADR-0009]
 ---
 
 # Spec Delta
@@ -84,3 +84,25 @@ L'utilisateur MUST pouvoir choisir des dictées de référence et les rejouer ap
 - **WHEN** l'utilisateur change de rédacteur et rejoue cinq dictées de référence
 - **THEN** l'app affiche les anciens et les nouveaux textes côte à côte, avec ces trois mesures
 - **AND** l'histoire d'origine ne change pas
+
+### Requirement: Tests d'univers
+L'utilisateur MUST pouvoir décrire en HRP une règle de son univers. L'app MUST en tirer un test qui dit quoi relever dans les chapitres et comment le juger. Le test MUST NOT porter sur l'histoire avant que l'utilisateur l'ait lu et validé.
+
+#### Scenario: Règle décrite
+- **WHEN** l'utilisateur écrit « le pouvoir de Siem ne dure jamais plus d'une heure » en HRP
+- **THEN** l'app montre ce qui sera relevé, le code du test et des cas d'essai, et attend la validation
+
+#### Scenario: Règle enfreinte
+- **WHEN** un chapitre fait durer le pouvoir deux heures
+- **THEN** le test échoue et montre les deux passages
+
+### Requirement: Relance d'un test
+L'app MUST garder les faits relevés et pouvoir relancer un test sans appeler de modèle. Elle MUST relire un chapitre seulement s'il change ou si un test demande une nouvelle information.
+
+#### Scenario: Logique modifiée
+- **WHEN** l'utilisateur change la durée permise d'une heure à deux, puis valide
+- **THEN** le test est rejoué sur les faits enregistrés, sans appel au modèle
+
+#### Scenario: Nouvelle information
+- **WHEN** un test demande une information jamais relevée
+- **THEN** l'app annonce le coût de la relecture des anciens chapitres et attend l'accord

@@ -2,7 +2,7 @@
 id: SPEC-0006
 type: spec
 name: Bibliothèque de skills
-justified_by: [ADR-0009]
+justified_by: [ADR-0008, ADR-0009]
 ---
 
 # Spec Delta
@@ -90,3 +90,10 @@ L'utilisateur MUST pouvoir lancer un skill sur un chapitre terminé. Le résulta
 - **WHEN** l'utilisateur lance `humaniseur-fr` sur un chapitre
 - **THEN** l'app affiche l'original et la nouvelle version côte à côte, ou l'un sous l'autre sur téléphone
 - **AND** l'original reste la version choisie tant que l'utilisateur n'a pas accepté l'autre
+
+### Requirement: Fichiers ouverts à l'écart
+L'app MUST ouvrir un fichier importé sans donner accès aux clés ni aux histoires. Elle MUST refuser une archive qui écrit hors de son dossier ou qui dépasse la taille permise une fois ouverte.
+
+#### Scenario: Archive piégée
+- **WHEN** l'utilisateur importe un `.zip` dont un chemin sort du dossier
+- **THEN** l'app refuse l'import et dit pourquoi

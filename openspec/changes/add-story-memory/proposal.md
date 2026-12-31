@@ -12,6 +12,8 @@ Après quelques dizaines de chapitres, l'histoire ne tient plus dans le contexte
 - Des attributs visibles sur les fiches, dont des paliers de relation que l'utilisateur fixe dès le départ.
 - Des conditions sur les pistes, pour qu'elles ne soient ni oubliées ni révélées trop tôt.
 - Des tests de non-régression de l'histoire, et un banc d'essai pour les changements de modèle ou de skill.
+- Des tests d'univers : une règle décrite en HRP devient un test Python, lu et validé avant de tourner.
+- Un tableau de style à côté des fiches : tournures, rythme et voix des personnages.
 - Un skill `vie-hors-champ`, lancé à la demande, qui part des intrigues existantes d'un personnage.
 - Le HRP peut consulter le graphe, modifier une fiche et corriger le passé.
 
@@ -26,6 +28,7 @@ Hors périmètre : agents qui préparent la scène, contrôle de continuité pen
 - `memory-compaction`: résumés par niveaux, choix de ce que le rédacteur relit et rappel à la reprise.
 - `story-checks`: tests de non-régression, calendrier et banc d'essai.
 - `offscreen-life`: ce que vit un personnage absent, à la demande.
+- `style-dashboard`: habitudes d'écriture et voix comparées.
 
 ### Modified Capabilities
 
@@ -36,6 +39,7 @@ Hors périmètre : agents qui préparent la scène, contrôle de continuité pen
 
 - Dépend de `add-live-writing` et `add-skills-and-taste`, archivés.
 - Décisions à accepter : ADR-0004 et ADR-0006.
+- Les tests d'univers et les mesures de style tournent dans les sandbox (ADR-0008, ADR-0009).
 - Le modèle du graphe et les consignes d'extraction partent de Topo-Narrator (Apache 2.0), adaptés en TypeScript. Garder sa licence et signaler les modifications.
 - Le skill `vie-hors-champ` est déjà rédigé dans `skills/`.
 - Quelques appels du petit modèle après chaque chapitre.

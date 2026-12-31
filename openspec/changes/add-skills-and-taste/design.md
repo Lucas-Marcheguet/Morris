@@ -41,6 +41,14 @@ Les skills de style, puis les extraits modèles, passent avant la fiche de l'his
 | `rules` | ajoute l'extrait source et l'état de validation |
 | `taste` | extraits modèles et réactions, avec leur passage |
 
+### Fichiers importés
+
+L'app télécharge ou reçoit le fichier, puis l'envoie à une sandbox qui l'ouvre et rend les textes. La taille ouverte et le nombre de fichiers sont limités.
+
+### Essai à blanc
+
+L'app envoie la règle et les chapitres choisis à une sandbox, qui rend les phrases refusées. Aucun modèle n'est appelé.
+
 ### Sécurité
 
 Un skill ne donne aucun pouvoir à un modèle : les modèles de cette étape n'ont aucun outil.
