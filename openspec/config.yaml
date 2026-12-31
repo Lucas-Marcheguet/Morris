@@ -1,0 +1,22 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  App web personnelle pour écrire des histoires interactives avec une IA. Un seul utilisateur.
+  Rédiger les artefacts en français. Garder en anglais les mots attendus par OpenSpec
+  (Requirement, Scenario, WHEN, THEN, MUST, SHALL).
+  Hébergement gratuit sur Vercel (offre Hobby), avec une version Docker de secours.
+  Une fonction Vercel dure 300 s au maximum : toute génération doit pouvoir s'arrêter et reprendre.
+  Les histoires sont en français. Les dialogues utilisent le tiret cadratin.
+  Vocabulaire : « histoire » (le texte), « HRP » (hors de l'histoire), « rédacteur » (le modèle
+  qui écrit), « petit modèle » (celui qui juge, résume et répond en HRP), « équipe » (plusieurs
+  modèles aux rôles séparés), « plume » (le membre de l'équipe qui écrit le texte final).
+
+rules:
+  proposal:
+    - Dire ce qui est hors périmètre.
+  specs:
+    - Décrire ce que l'utilisateur voit, jamais une bibliothèque ou un nom de table.
+  tasks:
+    - Chaque groupe correspond à une branche de la pile `gh stack`.
+    - Chaque tâche dit comment la vérifier.
