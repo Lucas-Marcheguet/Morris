@@ -13,7 +13,7 @@ Chaque génération utilise un skill d'unslop. Ce skill apporte des vérificateu
 
 ## Decision
 
-Les vérifications déterministes sont des scripts Python portés par un skill. Elles tournent dans un conteneur séparé du même Docker Compose, que l'app appelle en HTTP sur un réseau interne. Son image Docker est fixe : elle est construite avant le déploiement, avec des versions figées, et n'installe rien pendant l'exécution.
+Les vérifications déterministes sont des scripts Python portés par un skill. Elles tournent dans des conteneurs séparés de l'app, les sandbox, qu'elle appelle en HTTP sur un réseau interne. Leur image Docker est fixe : elle est construite avant le déploiement, avec des versions figées, et n'installe rien pendant l'exécution.
 
 Écarté : un processus Python dans le conteneur de l'app, et un lancement de Python à chaque phrase.
 

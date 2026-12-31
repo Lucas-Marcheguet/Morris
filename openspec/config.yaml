@@ -5,7 +5,7 @@ context: |
   App web personnelle pour écrire des histoires interactives avec une IA. Un seul utilisateur.
   Rédiger les artefacts en français. Garder en anglais les mots attendus par OpenSpec
   (Requirement, Scenario, WHEN, THEN, MUST, SHALL).
-  Hébergement sur un VPS avec Docker Compose : app Next.js, service Python de vérification, PostgreSQL et Caddy. Aucune fonction serverless.
+  Hébergement sur un VPS avec Docker Compose : app Next.js, sandbox Python de vérification créées par un répartiteur, PostgreSQL et Caddy. Aucune fonction serverless.
   La génération tourne en tâche de fond sur le serveur et continue sans navigateur.
   Les histoires sont en français. Les dialogues utilisent le tiret cadratin.
   Vocabulaire : « histoire » (le texte), « HRP » (hors de l'histoire), « rédacteur » (le modèle

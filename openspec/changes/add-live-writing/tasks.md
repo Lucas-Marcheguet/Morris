@@ -5,7 +5,7 @@
 - [ ] 1.1 Créer le projet Next.js avec une route qui relaie un flux Mistral, la lancer dans Docker en local, et vérifier qu'un chapitre de 1 500 mots arrive en continu jusqu'au bout
 - [ ] 1.2 Couper ce flux après trois phrases, le relancer avec `prefix: true`, et vérifier sur 10 essais que la suite s'enchaîne sans répéter le début
 - [ ] 1.3 Fermer l'onglet pendant la génération, ouvrir un autre navigateur, et vérifier qu'il reçoit le texte manqué puis la suite
-- [ ] 1.4 Appeler un service Python depuis la route, et vérifier sur 1 000 phrases que l'aller-retour reste sous 20 ms
+- [ ] 1.4 Appeler un conteneur Python depuis la route, vérifier sur 1 000 phrases que l'aller-retour reste sous 20 ms, et mesurer le temps de création d'un conteneur
 - [ ] 1.5 Noter les résultats et les temps dans `docs/hypotheses.md`, et mettre à jour `design.md` si l'une de ces hypothèses est fausse
 
 ## 2. Socle et accès
@@ -35,7 +35,7 @@
 
 ## 5. Unslop en direct
 
-- [ ] 5.1 Ajouter le service de vérification à Docker Compose, et vérifier qu'il ne joint ni Internet ni la base
+- [ ] 5.1 Ajouter l'image de sandbox et le répartiteur à Docker Compose, et vérifier qu'une sandbox ne joint ni Internet, ni la base, ni le répartiteur, ni Docker
 - [ ] 5.2 Écrire les vérificateurs des sept types de règles dans `skills/unslop-fr/scripts`, et vérifier avec pytest chaque scénario de la spec `live-unslop`
 - [ ] 5.3 Ajouter la reprise et la retouche dans la boucle, et vérifier avec un faux modèle que la phrase refusée n'est jamais envoyée au navigateur
 - [ ] 5.4 Ajouter le plafond et les marques, et vérifier qu'une règle impossible à satisfaire ne bloque pas le chapitre
@@ -43,8 +43,9 @@
 - [ ] 5.6 Écrire le skill de départ `skills/unslop-fr` avec ses règles en français, et vérifier par un test que chaque règle refuse son exemple et accepte son contre-exemple
 - [ ] 5.7 Ajouter l'écran des règles (ajouter, modifier, désactiver), et vérifier qu'un changement de l'utilisateur survit à une mise à jour du skill de départ
 - [ ] 5.8 Accepter les mots dictés, et vérifier par des tests une expression bannie dictée, la même expression inventée par le modèle et une réplique dictée
-- [ ] 5.9 Ajouter l'index des répétitions dans le service, et vérifier avec trente chapitres que le contrôle d'une phrase reste sous 5 ms
-- [ ] 5.10 Ajouter la marque « non vérifié », et vérifier qu'un arrêt du service pendant un chapitre ne bloque pas l'écriture
+- [ ] 5.9 Ajouter l'index des répétitions dans la sandbox, et vérifier avec trente chapitres que le contrôle d'une phrase reste sous 5 ms
+- [ ] 5.10 Ajouter la marque « non vérifié », et vérifier qu'un arrêt de la sandbox pendant un chapitre ne bloque pas l'écriture
+- [ ] 5.11 Faire grandir la réserve, et vérifier avec quatre chapitres en parallèle que le quatrième attend et que les sandbox en trop disparaissent
 
 ## 6. Mode HRP
 
@@ -58,11 +59,11 @@
 
 - [ ] 7.1 Rendre l'app installable, et vérifier sur iPhone ou Android à 360 px avec le clavier ouvert
 - [ ] 7.2 Ajouter la sauvegarde et la restauration, et vérifier l'aller-retour sur une base vide
-- [ ] 7.3 Déployer avec Docker Compose et Caddy en HTTPS sur le VPS, et vérifier que le texte arrive en continu à travers Caddy et que ni la base ni le service de vérification ne sont joignables depuis Internet
+- [ ] 7.3 Déployer avec Docker Compose et Caddy en HTTPS sur le VPS, et vérifier que le texte arrive en continu à travers Caddy et que ni la base, ni le répartiteur, ni les sandbox ne sont joignables depuis Internet
 - [ ] 7.4 Écrire deux chapitres de bout en bout sur la version déployée, un depuis l'ordinateur et un depuis le téléphone, et noter les défauts
 
 ## Workflow follow-up
 
-- Accepter ADR-0001, ADR-0002, ADR-0003, ADR-0007 et ADR-0008 avant de commencer.
+- Accepter ADR-0001, ADR-0002, ADR-0003, ADR-0007, ADR-0008 et ADR-0010 avant de commencer.
 - Après l'archivage, reporter les en-têtes selon `docs/tracabilite.md`, puis lancer `sara check` et `adr-check`.
 - Relire les changements `add-skills-and-taste`, `add-story-memory`, `add-creative-team`, `add-scene-images` et `add-voice` avec ce que cette étape a appris.

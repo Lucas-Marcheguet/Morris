@@ -2,7 +2,7 @@
 id: SPEC-0002
 type: spec
 name: Unslop en direct
-justified_by: [ADR-0002, ADR-0008]
+justified_by: [ADR-0002, ADR-0008, ADR-0010]
 ---
 
 # Spec Delta
@@ -33,6 +33,13 @@ Quand les vérificateurs ne répondent pas, l'app MUST continuer le chapitre et 
 #### Scenario: Panne pendant un chapitre
 - **WHEN** les vérificateurs cessent de répondre au milieu d'un chapitre
 - **THEN** la suite s'affiche avec la marque « non vérifié »
+
+### Requirement: Vérification sous charge
+L'app MUST vérifier chaque chapitre quand plusieurs histoires s'écrivent en même temps. Quand toute la capacité de vérification est occupée, un chapitre MUST attendre au lieu de s'afficher sans contrôle.
+
+#### Scenario: Capacité atteinte
+- **WHEN** trois chapitres occupent la capacité maximale et que l'utilisateur en lance un quatrième
+- **THEN** le quatrième attend, puis s'écrit avec les mêmes contrôles
 
 ### Requirement: Règles modifiables
 L'utilisateur MUST pouvoir ajouter, modifier et désactiver des règles, pour une histoire ou pour toutes. Une mise à jour de l'app MUST NOT effacer ses changements.

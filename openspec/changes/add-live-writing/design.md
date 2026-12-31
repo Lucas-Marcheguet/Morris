@@ -37,7 +37,7 @@ dictée ─► contexte ─► rédacteur ─► tampon ─► règles ─► ba
 
 1. Assembler le contexte.
 2. Lire le flux et découper en phrases. Une phrase n'est complète que lorsque la suivante commence.
-3. Envoyer la phrase au service de vérification. Les mots qui viennent de la dictée sont acceptés. En cas de refus, reprendre ou retoucher.
+3. Envoyer la phrase à la sandbox. Les mots qui viennent de la dictée sont acceptés. En cas de refus, reprendre ou retoucher.
 4. Enregistrer, puis envoyer au navigateur.
 
 Le texte s'affiche par phrases.
@@ -96,17 +96,34 @@ Ordre d'envoi, du plus stable au plus changeant, pour profiter du cache des prov
 
 Les changements de l'utilisateur sont enregistrés en base, par-dessus la liste de départ.
 
-### Service de vérification
+### Sandbox de vérification
 
-Un conteneur Python exécute les vérificateurs. L'app l'appelle en HTTP sur un réseau interne, sans accès à Internet ni à la base. Son image est fixe : image de base épinglée par son empreinte, bibliothèques verrouillées par uv, rien d'installé à l'exécution.
+```text
+app ── demande / rend ──► répartiteur ──► filtre du socket ──► Docker
+ │
+ └── phrases ──► sandbox 1, sandbox 2, …
+```
 
-Au début d'un chapitre, l'app lui envoie les règles actives, la dictée et les chapitres choisis. Le service construit l'index des répétitions et le garde en mémoire. Ensuite, chaque appel envoie une phrase et reçoit la liste des refus avec leur raison.
+Les vérificateurs tournent dans des sandbox Python. Leur image est fixe : image de base épinglée par son empreinte, bibliothèques verrouillées par uv, rien d'installé à l'exécution.
 
-Si le service ne répond pas, la boucle continue et marque le texte « non vérifié ».
+**Répartiteur**, écrit en Python :
+
+- garde une sandbox prête ;
+- à la demande de l'app, en réserve une libre ou en crée une, jusqu'à un maximum de 3 ;
+- retire une sandbox en trop après 10 minutes sans usage ;
+- supprime au démarrage les sandbox restées d'une exécution précédente.
+
+Le nombre maximal et le délai se règlent par des variables d'environnement. Au maximum, la demande attend qu'une sandbox se libère.
+
+**Chaque sandbox** : utilisateur sans privilège, système de fichiers en lecture seule, mémoire et processeur limités, aucun secret. Elle n'est reliée qu'au réseau de vérification, sans accès à Internet, à la base, au répartiteur ni à Docker.
+
+**Un chapitre** réserve une sandbox. L'app lui envoie les règles actives, la dictée et les chapitres choisis, et elle construit l'index des répétitions. Ensuite, chaque appel envoie une phrase et reçoit la liste des refus avec leur raison. À la fin, l'app rend la sandbox, qui oublie tout.
+
+Si le répartiteur ou la sandbox ne répond pas, la boucle continue et marque le texte « non vérifié ».
 
 ### Répétitions entre chapitres
 
-Le service construit au début de chaque chapitre un index qui garde les suites de quatre mots porteurs de sens, réduits à leur racine, pour les versions choisies des chapitres. Une phrase est comparée à cet index avant l'affichage. Les répliques comptent, mais les mots grammaticaux et les noms de la fiche sont ignorés. Une image reformulée avec d'autres mots échappe à l'index : c'est une limite acceptée.
+La sandbox construit au début de chaque chapitre un index qui garde les suites de quatre mots porteurs de sens, réduits à leur racine, pour les versions choisies des chapitres. Une phrase est comparée à cet index avant l'affichage. Les répliques comptent, mais les mots grammaticaux et les noms de la fiche sont ignorés. Une image reformulée avec d'autres mots échappe à l'index : c'est une limite acceptée.
 
 ### Données
 
@@ -138,7 +155,8 @@ Next.js, React, AI SDK, PostgreSQL, Caddy, Drizzle, Vitest, Playwright. Côté v
 
 - [La reprise en streaming se comporte mal chez Mistral] → le groupe 1 la teste en premier. En cas d'échec, tous les modèles passent par la retouche.
 - [Caddy retient le flux] → vérifier à la tâche 7.3, et forcer l'envoi immédiat si besoin.
-- [L'aller-retour avec le service retarde chaque phrase] → mesuré à la tâche 1.4.
+- [Le répartiteur est compromis] → il contrôle Docker : aucun port public, aucun code de skill, aucune option venant de l'appelant.
+- [L'aller-retour avec la sandbox retarde chaque phrase] → mesuré à la tâche 1.4.
 - [Le serveur redémarre pendant un chapitre] → les paragraphes sont en base, et un bouton « Continuer » reprend la suite.
 - [Le VPS est perdu] → sauvegarde téléchargeable, à garder hors du serveur.
 - [L'app est exposée sur Internet] → login, limite d'essais, base sans port public.

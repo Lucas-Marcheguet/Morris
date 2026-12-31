@@ -32,6 +32,6 @@ Aucune.
 
 ## Impact
 
-- Nouveau projet Next.js, base PostgreSQL, Docker Compose sur un VPS, avec un service Python de vérification.
-- Décisions à accepter avant de coder : ADR-0001, ADR-0002, ADR-0003, ADR-0007 et ADR-0008.
+- Nouveau projet Next.js, base PostgreSQL, Docker Compose sur un VPS, avec un répartiteur et des sandbox Python de vérification.
+- Décisions à accepter avant de coder : ADR-0001, ADR-0002, ADR-0003, ADR-0007, ADR-0008 et ADR-0010.
 - Coût : le VPS et les appels aux modèles. Chaque coupure renvoie le contexte du chapitre.

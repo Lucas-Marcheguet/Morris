@@ -13,7 +13,7 @@ Un skill de la communauté peut apporter ses propres vérificateurs en Python. C
 
 ## Decision
 
-Un script importé s'exécute seulement après que l'utilisateur l'a lu et validé. Il tourne dans le conteneur de vérification, sans accès à Internet, aux clés ni à la base, avec une durée et une mémoire limitées.
+Un script importé s'exécute seulement après que l'utilisateur l'a lu et validé. Il tourne dans une sandbox de vérification, sans accès à Internet, aux clés ni à la base, avec une durée et une mémoire limitées.
 
 Écarté : traiter les skills importés comme du texte seulement, et les lancer dans des machines virtuelles Quicksand, qui ne s'appuient pas sur une image Docker fixe.
 

@@ -45,7 +45,7 @@ Les skills de style, puis les extraits modèles, passent avant la fiche de l'his
 
 Un skill ne donne aucun pouvoir à un modèle : les modèles de cette étape n'ont aucun outil.
 
-Un script importé tourne dans le service de vérification :
+Un script importé tourne dans une sandbox de vérification :
 
 - conteneur sans sortie réseau, sans secret et sans accès à la base ;
 - système de fichiers en lecture seule, utilisateur sans privilège ;

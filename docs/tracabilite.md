@@ -7,7 +7,7 @@ Une ADR justifie une spec quand une exigence de cette spec applique la décision
 | Spec | Capacité | Changement | ADR | Exigences qui appliquent la décision |
 | --- | --- | --- | --- | --- |
 | SPEC-0001 | `app-access` | `add-live-writing` | 0001 | Accès réservé au propriétaire |
-| SPEC-0002 | `live-unslop` | `add-live-writing` | 0002, 0008 | Phrase vérifiée avant affichage, Reprise après un refus, Retouche pour les autres modèles, Règles de départ |
+| SPEC-0002 | `live-unslop` | `add-live-writing` | 0002, 0008, 0010 | Phrase vérifiée avant affichage, Reprise après un refus, Retouche pour les autres modèles, Règles de départ, Vérification sous charge |
 | SPEC-0003 | `model-connections` | `add-live-writing` | 0002 | Capacités mesurées |
 | SPEC-0004 | `out-of-story-mode` | `add-live-writing` | 0003 | Séparation avec le rédacteur, Mode jamais deviné, Question sans effet |
 | SPEC-0005 | `personal-taste` | `add-skills-and-taste` | 0002 | Extraits modèles (phrase recopiée refusée) |
