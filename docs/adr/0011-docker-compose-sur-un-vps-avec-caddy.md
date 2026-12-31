@@ -2,7 +2,7 @@
 id: ADR-0011
 type: adr
 name: Docker Compose sur un VPS, avec Caddy
-status: proposed
+status: accepted
 ---
 
 # Docker Compose sur un VPS, avec Caddy

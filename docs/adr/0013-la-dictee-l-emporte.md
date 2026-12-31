@@ -2,7 +2,7 @@
 id: ADR-0013
 type: adr
 name: La dictée de l'utilisateur l'emporte
-status: proposed
+status: accepted
 ---
 
 # La dictée de l'utilisateur l'emporte

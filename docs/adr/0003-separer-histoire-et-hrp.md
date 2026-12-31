@@ -2,7 +2,7 @@
 id: ADR-0003
 type: adr
 name: Séparer l'histoire et le HRP
-status: proposed
+status: accepted
 ---
 
 # Séparer l'histoire et le HRP

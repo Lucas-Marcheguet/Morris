@@ -2,7 +2,7 @@
 id: ADR-0014
 type: adr
 name: Écrire les chapitres en tâche de fond sur le serveur
-status: proposed
+status: accepted
 ---
 
 # Écrire les chapitres en tâche de fond sur le serveur

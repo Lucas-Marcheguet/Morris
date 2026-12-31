@@ -2,7 +2,7 @@
 id: ADR-0007
 type: adr
 name: PostgreSQL comme base unique
-status: proposed
+status: accepted
 ---
 
 # PostgreSQL comme base unique
