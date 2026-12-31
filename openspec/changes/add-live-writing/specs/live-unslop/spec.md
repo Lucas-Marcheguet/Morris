@@ -2,7 +2,7 @@
 id: SPEC-0002
 type: spec
 name: Unslop en direct
-justified_by: [ADR-0002]
+justified_by: [ADR-0002, ADR-0008]
 ---
 
 # Spec Delta
@@ -21,11 +21,18 @@ L'app MUST vérifier chaque phrase avec les règles actives avant de l'afficher.
 - **THEN** la phrase n'est pas affichée et une autre phrase la remplace
 
 ### Requirement: Règles de départ
-L'app MUST fournir des règles en français dès la première histoire. Elles MUST venir d'un skill livré avec l'app, au format des skills de Claude Code et d'OpenCode.
+L'app MUST fournir un skill d'unslop en français, au format des skills de Claude Code et d'OpenCode, avec ses règles et ses vérificateurs automatiques. À chaque génération, retouche d'un passage comprise, le rédacteur MUST recevoir ses consignes et ses vérificateurs MUST contrôler le texte.
 
 #### Scenario: Première histoire
 - **WHEN** l'utilisateur écrit son premier chapitre sans rien régler
 - **THEN** les règles de départ sont actives
+
+### Requirement: Vérificateur indisponible
+Quand les vérificateurs ne répondent pas, l'app MUST continuer le chapitre et marquer « non vérifié » le texte concerné.
+
+#### Scenario: Panne pendant un chapitre
+- **WHEN** les vérificateurs cessent de répondre au milieu d'un chapitre
+- **THEN** la suite s'affiche avec la marque « non vérifié »
 
 ### Requirement: Règles modifiables
 L'utilisateur MUST pouvoir ajouter, modifier et désactiver des règles, pour une histoire ou pour toutes. Une mise à jour de l'app MUST NOT effacer ses changements.

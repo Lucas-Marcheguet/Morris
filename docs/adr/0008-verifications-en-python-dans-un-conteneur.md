@@ -1,0 +1,25 @@
+---
+id: ADR-0008
+type: adr
+name: Vérifications en Python dans un conteneur séparé
+status: proposed
+---
+
+# Vérifications en Python dans un conteneur séparé
+
+## Context
+
+Chaque génération utilise un skill d'unslop. Ce skill apporte des vérificateurs déterministes écrits en Python, et l'app tourne avec Node.
+
+## Decision
+
+Les vérifications déterministes sont des scripts Python portés par un skill. Elles tournent dans un conteneur séparé du même Docker Compose, que l'app appelle en HTTP sur un réseau interne.
+
+Écarté : un processus Python dans le conteneur de l'app, et un lancement de Python à chaque phrase.
+
+## Consequences
+
+- Les règles et leurs vérificateurs vivent ensemble dans le skill.
+- Le code Python n'a accès ni aux clés ni à la base.
+- Chaque phrase fait un aller-retour réseau avant d'être affichée.
+- Un conteneur et un second langage à maintenir.

@@ -2,13 +2,14 @@
 id: SPEC-0006
 type: spec
 name: Bibliothèque de skills
+justified_by: [ADR-0009]
 ---
 
 # Spec Delta
 
 ## Purpose
 
-Permet de réutiliser les skills partagés par la communauté, surtout ceux d'écriture et d'unslop, sans exécuter leur code.
+Permet de réutiliser les skills partagés par la communauté, surtout ceux d'écriture et d'unslop, et d'exécuter leurs vérificateurs sans risque pour les données.
 
 ## ADDED Requirements
 
@@ -30,12 +31,31 @@ L'app MUST garder la version exacte d'un skill au moment de l'import. Une mise �
 - **WHEN** le dépôt d'origine change après l'import
 - **THEN** le skill installé ne change pas tant que l'utilisateur n'a pas accepté les différences
 
-### Requirement: Aucun script exécuté
-L'app MUST traiter les skills comme du texte. Elle MUST NOT exécuter les scripts qu'ils contiennent.
+### Requirement: Script validé avant exécution
+L'app MUST NOT exécuter un script d'un skill importé avant que l'utilisateur ait pu le lire et l'ait validé. Seul un script Python qui suit le format d'appel des vérificateurs MUST pouvoir tourner.
 
-#### Scenario: Skill avec un script
-- **WHEN** l'utilisateur importe un skill qui contient `scripts/score.py`
-- **THEN** l'app l'importe, signale que le script sera ignoré et ne l'exécute jamais
+#### Scenario: Skill avec un vérificateur
+- **WHEN** l'utilisateur importe un skill qui contient un vérificateur au bon format
+- **THEN** l'app montre son code et ne l'exécute pas avant la validation
+
+#### Scenario: Script inutilisable
+- **WHEN** le script n'est pas en Python, ne suit pas le format ou demande une bibliothèque absente
+- **THEN** l'app importe le skill, ignore le script et dit pourquoi
+
+#### Scenario: Script mis à jour
+- **WHEN** une nouvelle version du skill change un script validé
+- **THEN** l'app demande une nouvelle validation avant de l'exécuter
+
+### Requirement: Script isolé
+Un script validé MUST s'exécuter sans accès à Internet, aux clés ni à la base, avec une durée et une mémoire limitées.
+
+#### Scenario: Tentative de sortie
+- **WHEN** un script essaie de joindre une adresse sur Internet
+- **THEN** la tentative échoue et le chapitre continue
+
+#### Scenario: Script trop long
+- **WHEN** un script dépasse sa durée maximale
+- **THEN** l'app l'arrête, marque le texte « non vérifié » et propose de désactiver le script
 
 ### Requirement: Rôle d'un skill
 L'utilisateur MUST pouvoir donner à chaque skill un rôle par histoire : style, envoyé au rédacteur, ou contrôle, converti en règles.

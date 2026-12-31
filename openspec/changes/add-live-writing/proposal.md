@@ -9,7 +9,7 @@ Les apps de roleplay existantes corrigent le slop après coup, ou pas du tout. C
 - Écrire des histoires par chapitres, avec un texte qui arrive en continu et se sauvegarde au fur et à mesure.
 - Vérifier chaque phrase avant de l'afficher, et relancer le modèle quand elle est refusée.
 - Repérer les répétitions sur toute l'histoire, et refaire un seul passage à la fois.
-- Fournir des règles en français, tirées d'un skill livré avec l'app, que l'utilisateur peut modifier.
+- Utiliser à chaque génération un skill d'unslop en français, avec ses vérificateurs Python et des règles modifiables.
 - Connecter n'importe quel provider en ligne, avec un modèle pour écrire et un petit modèle pour le reste.
 - Ajouter le mode HRP dans le champ de saisie.
 - Protéger l'app par un login, chiffrer les clés et héberger avec Docker.
@@ -32,6 +32,6 @@ Aucune.
 
 ## Impact
 
-- Nouveau projet Next.js, base PostgreSQL, Docker Compose sur un VPS.
-- Décisions à accepter avant de coder : ADR-0001, ADR-0002, ADR-0003 et ADR-0007.
+- Nouveau projet Next.js, base PostgreSQL, Docker Compose sur un VPS, avec un service Python de vérification.
+- Décisions à accepter avant de coder : ADR-0001, ADR-0002, ADR-0003, ADR-0007 et ADR-0008.
 - Coût : le VPS et les appels aux modèles. Chaque coupure renvoie le contexte du chapitre.

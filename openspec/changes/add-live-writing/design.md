@@ -37,7 +37,7 @@ dictée ─► contexte ─► rédacteur ─► tampon ─► règles ─► ba
 
 1. Assembler le contexte.
 2. Lire le flux et découper en phrases. Une phrase n'est complète que lorsque la suivante commence.
-3. Appliquer les règles, sauf aux mots qui viennent de la dictée. En cas de refus, reprendre ou retoucher.
+3. Envoyer la phrase au service de vérification. Les mots qui viennent de la dictée sont acceptés. En cas de refus, reprendre ou retoucher.
 4. Enregistrer, puis envoyer au navigateur.
 
 Le texte s'affiche par phrases.
@@ -68,10 +68,11 @@ Au démarrage, la fonction `register` de `instrumentation.ts` marque « interrom
 
 Ordre d'envoi, du plus stable au plus changeant, pour profiter du cache des providers :
 
-1. fiche de l'histoire ;
-2. chapitres, du plus ancien au plus récent ;
-3. consignes actives ;
-4. dictée.
+1. consignes du skill d'unslop ;
+2. fiche de l'histoire ;
+3. chapitres, du plus ancien au plus récent ;
+4. consignes actives ;
+5. dictée.
 
 ### Règles
 
@@ -85,15 +86,27 @@ Ordre d'envoi, du plus stable au plus changeant, pour profiter du cache des prov
 | `rhythm` | phrases courtes en série | longueur des dernières phrases de narration |
 | `structure` | paragraphes qui commencent pareil | premiers mots des derniers paragraphes |
 
-Les motifs viendront aussi de skills externes. Ils tournent donc avec un moteur à temps linéaire (RE2), jamais avec celui de JavaScript.
-
 ### Skill de départ
 
-`skills/unslop-fr/` contient un `SKILL.md`, au format de Claude Code et d'OpenCode, et un fichier `rules.yaml` avec les règles. L'app lit ce fichier sans appeler de modèle. Les changements de l'utilisateur sont enregistrés en base, par-dessus la liste de départ.
+`skills/unslop-fr/` suit le format de Claude Code et d'OpenCode :
+
+- `SKILL.md` : les consignes envoyées au rédacteur ;
+- `rules.yaml` : les règles et leurs exemples ;
+- `scripts/` : les vérificateurs Python, un par type de règle.
+
+Les changements de l'utilisateur sont enregistrés en base, par-dessus la liste de départ.
+
+### Service de vérification
+
+Un conteneur Python exécute les vérificateurs. L'app l'appelle en HTTP sur un réseau interne, sans accès à Internet ni à la base.
+
+Au début d'un chapitre, l'app lui envoie les règles actives, la dictée et les chapitres choisis. Le service construit l'index des répétitions et le garde en mémoire. Ensuite, chaque appel envoie une phrase et reçoit la liste des refus avec leur raison.
+
+Si le service ne répond pas, la boucle continue et marque le texte « non vérifié ».
 
 ### Répétitions entre chapitres
 
-Un index garde les suites de quatre mots porteurs de sens, réduits à leur racine, pour les versions choisies des chapitres. Une phrase est comparée à cet index avant l'affichage. Les répliques comptent, mais les mots grammaticaux et les noms de la fiche sont ignorés. Une image reformulée avec d'autres mots échappe à l'index : c'est une limite acceptée.
+Le service construit au début de chaque chapitre un index qui garde les suites de quatre mots porteurs de sens, réduits à leur racine, pour les versions choisies des chapitres. Une phrase est comparée à cet index avant l'affichage. Les répliques comptent, mais les mots grammaticaux et les noms de la fiche sont ignorés. Une image reformulée avec d'autres mots échappe à l'index : c'est une limite acceptée.
 
 ### Données
 
@@ -107,7 +120,6 @@ Un index garde les suites de quatre mots porteurs de sens, réduits à leur raci
 | `rejections` | phrase refusée, règle, remplacement |
 | `directives` | consigne, portée, état actif |
 | `rules` | type, contenu, portée, origine (départ ou ajoutée), état actif |
-| `phrase_index` | suites de mots déjà utilisées, avec leur chapitre |
 | `providers` | nom, type, adresse, clé chiffrée |
 | `models` | provider, nom du modèle, capacités mesurées, prix |
 
@@ -120,12 +132,13 @@ Un index garde les suites de quatre mots porteurs de sens, réduits à leur raci
 
 ### Dépendances
 
-Next.js, React, AI SDK, PostgreSQL, Caddy, Drizzle, RE2 en WebAssembly, Vitest, Playwright. `deps-check` tourne avant chaque envoi.
+Next.js, React, AI SDK, PostgreSQL, Caddy, Drizzle, Vitest, Playwright. Côté vérification : Python, uv, google-re2, pytest. `deps-check` tourne avant chaque envoi.
 
 ## Risks / Trade-offs
 
 - [La reprise en streaming se comporte mal chez Mistral] → le groupe 1 la teste en premier. En cas d'échec, tous les modèles passent par la retouche.
-- [Caddy retient le flux] → vérifier à la tâche 9.3, et forcer l'envoi immédiat si besoin.
+- [Caddy retient le flux] → vérifier à la tâche 7.3, et forcer l'envoi immédiat si besoin.
+- [L'aller-retour avec le service retarde chaque phrase] → mesuré à la tâche 1.4.
 - [Le serveur redémarre pendant un chapitre] → les paragraphes sont en base, et un bouton « Continuer » reprend la suite.
 - [Le VPS est perdu] → sauvegarde téléchargeable, à garder hors du serveur.
 - [L'app est exposée sur Internet] → login, limite d'essais, base sans port public.

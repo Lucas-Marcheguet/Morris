@@ -13,7 +13,8 @@ La boucle d'écriture, les règles et le skill de départ existent depuis `add-l
 
 **Non-Goals:**
 
-- Exécuter le code d'un skill.
+- Exécuter un script sans validation.
+- Installer des bibliothèques à la demande d'un skill.
 - Changer une règle sans validation.
 
 ## Decisions
@@ -36,7 +37,7 @@ Les skills de style, puis les extraits modèles, passent avant la fiche de l'his
 
 | Table | Contenu |
 |---|---|
-| `skills`, `skill_versions` | origine, version, fichiers texte |
+| `skills`, `skill_versions` | origine, version, fichiers, scripts validés |
 | `rules` | ajoute l'extrait source et l'état de validation |
 | `taste` | extraits modèles et réactions, avec leur passage |
 
@@ -44,11 +45,21 @@ Les skills de style, puis les extraits modèles, passent avant la fiche de l'his
 
 Un skill ne donne aucun pouvoir à un modèle : les modèles de cette étape n'ont aucun outil.
 
+Un script importé tourne dans le service de vérification :
+
+- conteneur sans sortie réseau, sans secret et sans accès à la base ;
+- système de fichiers en lecture seule, utilisateur sans privilège ;
+- un processus à part par skill, avec une durée et une mémoire limitées.
+
+Format d'appel : le script reçoit en JSON la phrase et son contexte, et rend en JSON la liste des refus.
+
 ## Risks / Trade-offs
 
+- [Un script importé est malveillant] → lecture et validation, puis isolement testé avec un script d'essai.
 - [Un skill anglais donne des règles inutiles en français] → la conversion écarte les expressions anglaises et le signale.
 - [Le juge ralentit l'affichage] → limite de 3 s, puis la marque « non vérifié ».
 
 ## Open Questions
 
+- L'isolement du conteneur suffit-il, ou faut-il gVisor ou nsjail pour les scripts importés ?
 - Le seuil de 3 s pour le juge est-il agréable à l'usage ? C'est un réglage, sans effet sur l'architecture.

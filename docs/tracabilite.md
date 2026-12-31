@@ -7,11 +7,11 @@ Une ADR justifie une spec quand une exigence de cette spec applique la décision
 | Spec | Capacité | Changement | ADR | Exigences qui appliquent la décision |
 | --- | --- | --- | --- | --- |
 | SPEC-0001 | `app-access` | `add-live-writing` | 0001 | Accès réservé au propriétaire |
-| SPEC-0002 | `live-unslop` | `add-live-writing` | 0002 | Phrase vérifiée avant affichage, Reprise après un refus, Retouche pour les autres modèles |
+| SPEC-0002 | `live-unslop` | `add-live-writing` | 0002, 0008 | Phrase vérifiée avant affichage, Reprise après un refus, Retouche pour les autres modèles, Règles de départ |
 | SPEC-0003 | `model-connections` | `add-live-writing` | 0002 | Capacités mesurées |
 | SPEC-0004 | `out-of-story-mode` | `add-live-writing` | 0003 | Séparation avec le rédacteur, Mode jamais deviné, Question sans effet |
 | SPEC-0005 | `personal-taste` | `add-skills-and-taste` | 0002 | Extraits modèles (phrase recopiée refusée) |
-| SPEC-0006 | `skill-library` | `add-skills-and-taste` | aucune | |
+| SPEC-0006 | `skill-library` | `add-skills-and-taste` | 0009 | Script validé avant exécution, Script isolé |
 | SPEC-0007 | `story-writing` | `add-live-writing` | 0001, 0002, 0003 | Écriture qui survit à une déconnexion, Chapitre écrit en continu, Export de l'histoire |
 | SPEC-0008 | `character-sheets` | `add-story-memory` | 0006 | Attributs visibles, Paliers de relation |
 | SPEC-0009 | `story-graph` | `add-story-memory` | 0004, 0006 | Éléments du graphe, Rappel par le sens et par les liens, Conditions sur les pistes |
