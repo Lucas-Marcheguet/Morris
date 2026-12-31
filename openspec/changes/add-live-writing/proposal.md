@@ -35,5 +35,5 @@ Aucune.
 ## Impact
 
 - Nouveau projet Next.js et PostgreSQL, avec Docker Compose, Caddy, un répartiteur et des sandbox Python.
-- Décisions à accepter avant de coder : ADR-0001, 0002, 0003, 0007, 0008, 0010 à 0015 et 0017.
+- Décisions à accepter avant de coder : ADR-0001, 0002, 0003, 0007, 0008, 0010 à 0015, 0017 et 0019.
 - Coût : le VPS et les appels aux modèles. Chaque coupure renvoie le contexte du chapitre.

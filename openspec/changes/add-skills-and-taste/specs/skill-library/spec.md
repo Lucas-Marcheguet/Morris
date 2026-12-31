@@ -2,7 +2,7 @@
 id: SPEC-0006
 type: spec
 name: Bibliothèque de skills
-justified_by: [ADR-0008, ADR-0009, ADR-0015]
+justified_by: [ADR-0008, ADR-0009, ADR-0015, ADR-0019]
 ---
 
 # Spec Delta

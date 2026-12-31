@@ -11,7 +11,7 @@ Une ADR justifie une spec quand une exigence de cette spec applique la décision
 | SPEC-0003 | `model-connections` | `add-live-writing` | 0002, 0012 | Capacités mesurées, Un modèle par rôle, Ajout d'un provider |
 | SPEC-0004 | `out-of-story-mode` | `add-live-writing` | 0003 | Séparation avec le rédacteur, Mode jamais deviné, Question sans effet |
 | SPEC-0005 | `personal-taste` | `add-skills-and-taste` | 0002 | Extraits modèles |
-| SPEC-0006 | `skill-library` | `add-skills-and-taste` | 0008, 0009, 0015 | Script validé avant exécution, Script isolé, Fichiers ouverts à l'écart, Conversion en règles |
+| SPEC-0006 | `skill-library` | `add-skills-and-taste` | 0008, 0009, 0015, 0019 | Script validé avant exécution, Script isolé, Fichiers ouverts à l'écart, Conversion en règles |
 | SPEC-0007 | `story-writing` | `add-live-writing` | 0002, 0003, 0014 | Chapitre écrit en continu, Export de l'histoire, Écriture qui survit à une déconnexion |
 | SPEC-0008 | `character-sheets` | `add-story-memory` | 0006 | Attributs visibles, Paliers de relation |
 | SPEC-0009 | `story-graph` | `add-story-memory` | 0004, 0006 | Éléments du graphe, Rappel par le sens et par les liens, Conditions sur les pistes |

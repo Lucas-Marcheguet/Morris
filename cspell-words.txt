@@ -6,6 +6,7 @@ esnext
 Falkor
 gitleaks
 Graphiti
+gVisor
 healthcheck
 humaniseur
 isready
@@ -23,6 +24,7 @@ PYTHONDONTWRITEBYTECODE
 pythonpath
 PYTHONUNBUFFERED
 roleplay
+runsc
 samber
 sara
 showrunner

@@ -70,6 +70,7 @@ services:
       DOCKER_HOST: tcp://socket-proxy:2375
       SANDBOX_IMAGE: morris-sandbox
       SANDBOX_NETWORK: morris-verify
+      SANDBOX_RUNTIME: ${SANDBOX_RUNTIME:-runsc}
       SANDBOX_MAX: ${SANDBOX_MAX:-3}
       SANDBOX_IDLE_MINUTES: ${SANDBOX_IDLE_MINUTES:-10}
     read_only: true

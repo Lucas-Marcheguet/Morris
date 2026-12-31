@@ -58,8 +58,9 @@ N'exposez pas l'app sur Internet avant l'ajout du login (tâche 2.2 de `add-live
 
 1. Faites pointer votre nom de domaine vers le VPS.
 2. Ouvrez les ports 80 et 443.
-3. Dans `.env`, donnez le nom de domaine à `DOMAIN`.
-4. Lancez `docker compose up -d --build --wait`.
+3. [Installez gVisor](https://gvisor.dev/docs/user_guide/install/), qui isolera les sandbox. Lancez ensuite `sudo runsc install`, puis `sudo systemctl restart docker`.
+4. Dans `.env`, donnez le nom de domaine à `DOMAIN`.
+5. Lancez `docker compose up -d --build --wait`.
 
 Caddy demande alors le certificat HTTPS.
 
