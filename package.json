@@ -15,8 +15,9 @@
     "test": "vitest run",
     "test:py": "uv run pytest",
     "check:docs": "openspec validate --all --strict && sara check && adr-check",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm lint:py && pnpm spell && pnpm test && pnpm check:docs",
-    "prepare": "lefthook install"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm lint:py && pnpm spell && pnpm test && pnpm test:py && pnpm check:compose && pnpm check:docs",
+    "prepare": "lefthook install",
+    "check:compose": "docker compose --env-file .env.example config --quiet"
   },
   "dependencies": {
     "next": "^16.5.3",

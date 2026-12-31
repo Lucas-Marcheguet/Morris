@@ -1,4 +1,4 @@
-# Les hooks globaux (gitleaks, deps-check) tournent en plus de ceux-ci.
+# The global hooks (gitleaks, deps-check) run in addition to these.
 pre-commit:
   parallel: false
   jobs:
@@ -38,3 +38,5 @@ commit-msg:
 pre-push:
   jobs:
     - run: pnpm test
+    - run: pnpm test:py
+    - run: pnpm check:compose

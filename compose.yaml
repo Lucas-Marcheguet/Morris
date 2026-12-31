@@ -1,0 +1,114 @@
+name: morris
+
+x-hardening: &hardening
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  caddy:
+    <<: *hardening
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    networks: [front]
+    depends_on:
+      app:
+        condition: service_healthy
+
+  app:
+    <<: *hardening
+    build: .
+    environment:
+      DATABASE_URL: postgresql://morris:${POSTGRES_PASSWORD}@db:5432/morris
+      DISPATCHER_URL: http://dispatcher:8000
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:uid=1000,gid=1000
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3000/"]
+      interval: 10s
+      timeout: 3s
+    networks: [front, data, control, verify]
+    depends_on:
+      db:
+        condition: service_healthy
+      dispatcher:
+        condition: service_healthy
+
+  db:
+    <<: *hardening
+    image: pgvector/pgvector:pg18@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
+    environment:
+      POSTGRES_USER: morris
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: morris
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "morris", "-d", "morris"]
+      interval: 5s
+      timeout: 3s
+    networks: [data]
+
+  dispatcher:
+    <<: *hardening
+    build: ./services/dispatcher
+    environment:
+      DOCKER_HOST: tcp://socket-proxy:2375
+      SANDBOX_IMAGE: morris-sandbox
+      SANDBOX_NETWORK: morris-verify
+      SANDBOX_MAX: ${SANDBOX_MAX:-3}
+      SANDBOX_IDLE_MINUTES: ${SANDBOX_IDLE_MINUTES:-10}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    networks: [control, docker]
+    depends_on: [socket-proxy]
+
+  socket-proxy:
+    <<: *hardening
+    image: tecnativa/docker-socket-proxy:latest@sha256:db498882be4d6725fecebfe4654e69738ace919c783702d7116dd650aeeda57a
+    environment:
+      CONTAINERS: 1
+      POST: 1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [docker]
+
+  # Built here, never started by Compose: the dispatcher creates the containers.
+  sandbox:
+    build: ./services/sandbox
+    image: morris-sandbox
+    deploy:
+      replicas: 0
+    networks: [verify]
+
+networks:
+  front:
+  data:
+    internal: true
+  control:
+    internal: true
+  docker:
+    internal: true
+  verify:
+    name: morris-verify
+    internal: true
+
+volumes:
+  caddy-data:
+  caddy-config:
+  db-data:
