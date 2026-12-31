@@ -34,7 +34,7 @@ Hors périmètre : agents qui préparent la scène, contrôle de continuité pen
 
 ## Impact
 
-- Dépend de `add-live-writing`, archivé.
+- Dépend de `add-live-writing` et `add-skills-and-taste`, archivés.
 - Décisions à accepter : ADR-0004 et ADR-0006.
 - Le modèle du graphe et les consignes d'extraction partent de Topo-Narrator (Apache 2.0), adaptés en TypeScript. Garder sa licence et signaler les modifications.
 - Le skill `vie-hors-champ` est déjà rédigé dans `skills/`.

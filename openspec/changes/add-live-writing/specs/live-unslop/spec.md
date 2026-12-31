@@ -20,6 +20,35 @@ L'app MUST vérifier chaque phrase avec les règles actives avant de l'afficher.
 - **WHEN** le modèle écrit « Il y eut un instant suspendu » et qu'une règle bannit « instant suspendu »
 - **THEN** la phrase n'est pas affichée et une autre phrase la remplace
 
+### Requirement: Règles de départ
+L'app MUST fournir des règles en français dès la première histoire. Elles MUST venir d'un skill livré avec l'app, au format des skills de Claude Code et d'OpenCode.
+
+#### Scenario: Première histoire
+- **WHEN** l'utilisateur écrit son premier chapitre sans rien régler
+- **THEN** les règles de départ sont actives
+
+### Requirement: Règles modifiables
+L'utilisateur MUST pouvoir ajouter, modifier et désactiver des règles, pour une histoire ou pour toutes. Une mise à jour de l'app MUST NOT effacer ses changements.
+
+#### Scenario: Règle ajoutée
+- **WHEN** l'utilisateur bannit une expression
+- **THEN** le chapitre suivant la refuse
+
+#### Scenario: Règle de départ désactivée
+- **WHEN** l'utilisateur désactive une règle de départ, puis met l'app à jour
+- **THEN** la règle reste désactivée
+
+### Requirement: Mots dictés acceptés
+L'app MUST NOT refuser une phrase quand les mots qui déclenchent la règle viennent de la dictée. Une réplique dictée MUST NOT être refusée, quelle que soit la règle.
+
+#### Scenario: Expression dictée
+- **WHEN** la dictée contient « instant suspendu », qu'une règle bannit
+- **THEN** la phrase qui reprend ces mots s'affiche et ne compte pas dans le plafond
+
+#### Scenario: Expression inventée
+- **WHEN** le modèle écrit « instant suspendu » sans que la dictée le contienne
+- **THEN** la phrase est refusée
+
 ### Requirement: Types de règles automatiques
 L'app MUST gérer sept types de règles : expression bannie, motif, nom banni, quota par chapitre, réplique en écho, rythme et structure. Le même texte MUST toujours donner le même résultat.
 
@@ -70,17 +99,6 @@ L'app MUST limiter le nombre de corrections par chapitre, à 4 par défaut. Au-d
 - **THEN** elle s'affiche avec une marque qui indique la règle en cause
 - **AND** la génération ne s'arrête pas
 
-### Requirement: Jugement par paragraphe
-Quand un skill contient des critères impossibles à vérifier automatiquement, l'app MUST les faire juger par le petit modèle avant d'afficher le paragraphe. L'utilisateur MUST pouvoir désactiver ce contrôle par histoire.
-
-#### Scenario: Paragraphe refusé
-- **WHEN** le petit modèle juge qu'un paragraphe explique une émotion déjà montrée
-- **THEN** le paragraphe est corrigé avant d'apparaître, et compte dans le plafond
-
-#### Scenario: Juge trop lent
-- **WHEN** le petit modèle ne répond pas en 3 secondes
-- **THEN** le paragraphe s'affiche avec la marque « non vérifié »
-
 ### Requirement: Journal des refus
 L'app MUST montrer, pour chaque chapitre, les phrases refusées, la règle en cause et la phrase de remplacement.
 
@@ -88,21 +106,6 @@ L'app MUST montrer, pour chaque chapitre, les phrases refusées, la règle en ca
 - **WHEN** l'utilisateur choisit « Remettre l'original » dans le journal
 - **THEN** la phrase d'origine reprend sa place dans le chapitre
 - **AND** l'app propose de désactiver la règle pour cette histoire
-
-### Requirement: Calibrage sur les textes de l'utilisateur
-L'utilisateur MUST pouvoir donner des chapitres qu'il aime et d'autres qu'il trouve artificiels. L'app MUST montrer combien de fois chaque règle se déclenche dans chaque groupe, à longueur égale, avant sa validation.
-
-#### Scenario: Règle utile
-- **WHEN** une règle se déclenche surtout dans les chapitres artificiels
-- **THEN** l'app recommande de la garder et montre les phrases en cause
-
-#### Scenario: Règle trop large
-- **WHEN** une règle se déclenche autant dans les chapitres aimés
-- **THEN** l'app recommande de l'assouplir ou de la rejeter
-
-#### Scenario: Trop peu de textes
-- **WHEN** l'utilisateur a donné moins de deux chapitres par groupe
-- **THEN** l'app affiche les résultats sans faire de recommandation
 
 ### Requirement: Répétitions entre chapitres
 L'app MUST repérer une image, un geste ou une tournure déjà utilisés dans les chapitres choisis de l'histoire, et refuser la phrase au-delà d'un nombre réglable. Les noms, les dictées et les expressions protégées MUST NOT compter.

@@ -37,7 +37,7 @@ L'app MUST tester si un modèle sait écrire en continu et continuer un texte co
 - **AND** l'app l'indique à côté du modèle
 
 ### Requirement: Deux rôles de modèles
-L'app MUST utiliser un rédacteur pour l'histoire et un petit modèle pour juger, convertir les skills et répondre en HRP. Chaque histoire MUST pouvoir changer les deux, et les prendre chez des providers différents.
+L'app MUST utiliser un rédacteur pour l'histoire et un petit modèle pour retoucher les phrases refusées et répondre en HRP. Chaque histoire MUST pouvoir changer les deux, et les prendre chez des providers différents.
 
 #### Scenario: Changement de rédacteur
 - **WHEN** l'utilisateur change de rédacteur au milieu d'une histoire

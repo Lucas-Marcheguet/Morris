@@ -30,18 +30,17 @@ Un prototype avec un faux modèle a coupé et repris deux phrases fautives. La v
 ### Boucle d'écriture sur le serveur
 
 ```text
-dictée ─► contexte ─► rédacteur ─► tampon ─► règles ─► juge ─► base ─► écran
-                          ▲                    │         │
-                          └── reprise ou retouche ◄──────┘
+dictée ─► contexte ─► rédacteur ─► tampon ─► règles ─► base ─► écran
+                          ▲                    │
+                          └── reprise ou retouche
 ```
 
 1. Assembler le contexte.
 2. Lire le flux et découper en phrases. Une phrase n'est complète que lorsque la suivante commence.
-3. Appliquer les règles. En cas de refus, reprendre ou retoucher.
-4. À la fin d'un paragraphe, l'envoyer au juge si le skill a des critères. Le rédacteur continue pendant ce temps.
-5. Enregistrer, puis envoyer au navigateur.
+3. Appliquer les règles, sauf aux mots qui viennent de la dictée. En cas de refus, reprendre ou retoucher.
+4. Enregistrer, puis envoyer au navigateur.
 
-Avec le juge actif, le texte s'affiche par paragraphes. Sans lui, il s'affiche par phrases.
+Le texte s'affiche par phrases.
 
 Écarté : la boucle dans le navigateur, car elle s'arrête quand le téléphone se verrouille.
 
@@ -69,12 +68,10 @@ Au démarrage, la fonction `register` de `instrumentation.ts` marque « interrom
 
 Ordre d'envoi, du plus stable au plus changeant, pour profiter du cache des providers :
 
-1. skills de style ;
-2. extraits modèles ;
-3. fiche de l'histoire ;
-4. chapitres, du plus ancien au plus récent ;
-5. consignes actives ;
-6. dictée.
+1. fiche de l'histoire ;
+2. chapitres, du plus ancien au plus récent ;
+3. consignes actives ;
+4. dictée.
 
 ### Règles
 
@@ -88,7 +85,11 @@ Ordre d'envoi, du plus stable au plus changeant, pour profiter du cache des prov
 | `rhythm` | phrases courtes en série | longueur des dernières phrases de narration |
 | `structure` | paragraphes qui commencent pareil | premiers mots des derniers paragraphes |
 
-Les expressions régulières viennent d'un modèle qui a lu un texte externe. Elles tournent donc avec un moteur à temps linéaire (RE2), jamais avec celui de JavaScript.
+Les motifs viendront aussi de skills externes. Ils tournent donc avec un moteur à temps linéaire (RE2), jamais avec celui de JavaScript.
+
+### Skill de départ
+
+`skills/unslop-fr/` contient un `SKILL.md`, au format de Claude Code et d'OpenCode, et un fichier `rules.yaml` avec les règles. L'app lit ce fichier sans appeler de modèle. Les changements de l'utilisateur sont enregistrés en base, par-dessus la liste de départ.
 
 ### Répétitions entre chapitres
 
@@ -105,10 +106,8 @@ Un index garde les suites de quatre mots porteurs de sens, réduits à leur raci
 | `variants` | texte, modèle, tokens, coût estimé |
 | `rejections` | phrase refusée, règle, remplacement |
 | `directives` | consigne, portée, état actif |
-| `skills`, `skill_versions` | origine, version, fichiers texte |
-| `rules` | type, contenu, extrait source, état de validation |
+| `rules` | type, contenu, portée, origine (départ ou ajoutée), état actif |
 | `phrase_index` | suites de mots déjà utilisées, avec leur chapitre |
-| `taste` | extraits modèles et réactions, avec leur passage |
 | `providers` | nom, type, adresse, clé chiffrée |
 | `models` | provider, nom du modèle, capacités mesurées, prix |
 
@@ -117,7 +116,7 @@ Un index garde les suites de quatre mots porteurs de sens, réduits à leur raci
 - Login propre à l'app : un mot de passe haché dans les variables d'environnement et une session dans un cookie `HttpOnly`, `Secure`, `SameSite=Strict`.
 - Clés chiffrées en AES-256-GCM. La clé maîtresse reste dans les variables d'environnement.
 - Adresses sortantes en HTTPS seulement. L'adresse IP est contrôlée après la résolution DNS et à chaque redirection.
-- Un skill ou un chapitre ne donne aucun pouvoir à un modèle : les modèles de cette étape n'ont aucun outil. Un changement HRP est une proposition que l'app applique après validation.
+- Un chapitre ne donne aucun pouvoir à un modèle : les modèles de cette étape n'ont aucun outil. Un changement HRP est une proposition que l'app applique après validation.
 
 ### Dépendances
 
@@ -132,12 +131,7 @@ Next.js, React, AI SDK, PostgreSQL, Caddy, Drizzle, RE2 en WebAssembly, Vitest, 
 - [L'app est exposée sur Internet] → login, limite d'essais, base sans port public.
 - [Les coupures coûtent cher sur un long contexte] → plafond de 4, ordre stable du contexte, coût affiché par chapitre.
 - [Trop de règles appauvrissent le texte] → validation règle par règle, journal des refus, bouton pour remettre l'original.
-- [Un skill anglais donne des règles inutiles en français] → la conversion écarte les expressions anglaises et le signale.
 
 ## Migration Plan
 
 Aucune donnée à migrer. Pour revenir en arrière, redéployer la version précédente : les migrations de base de cette étape ne font qu'ajouter des tables ou des colonnes.
-
-## Open Questions
-
-- Le seuil de 3 s pour le juge est-il agréable à l'usage ? C'est un réglage, sans effet sur l'architecture.

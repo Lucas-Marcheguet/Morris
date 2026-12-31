@@ -14,11 +14,11 @@ Permet d'écrire une histoire chapitre par chapitre en dictant la suite, sans ja
 ## ADDED Requirements
 
 ### Requirement: Histoire et fiche libre
-L'app MUST permettre de créer, renommer, archiver et supprimer des histoires. Chaque histoire MUST avoir une fiche en Markdown, des skills actifs et des modèles choisis.
+L'app MUST permettre de créer, renommer, archiver et supprimer des histoires. Chaque histoire MUST avoir une fiche en Markdown et des modèles choisis.
 
 #### Scenario: Création d'une histoire
 - **WHEN** l'utilisateur crée une histoire avec un titre et une fiche
-- **THEN** l'histoire s'ouvre sur un fil vide, avec les modèles et les skills par défaut
+- **THEN** l'histoire s'ouvre sur un fil vide, avec les modèles et les règles par défaut
 
 #### Scenario: Suppression d'une histoire
 - **WHEN** l'utilisateur supprime une histoire

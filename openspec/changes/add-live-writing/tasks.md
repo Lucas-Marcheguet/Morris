@@ -30,48 +30,36 @@
 - [ ] 4.5 Ajouter la reprise au retour sur l'app, et vérifier sur un vrai téléphone verrouillé une minute
 - [ ] 4.6 Ajouter les variantes, la modification à la main et l'export, et vérifier que la suite utilise la version choisie
 - [ ] 4.7 Ajouter l'assemblage du contexte et l'indication des chapitres laissés de côté, et vérifier l'ordre et la taille par des tests
+- [ ] 4.8 Ajouter la sélection d'un passage avec « Refaire », et vérifier que le reste du chapitre ne change pas d'un caractère
 
 ## 5. Unslop en direct
 
 - [ ] 5.1 Écrire les sept types de règles, et vérifier par un test chaque scénario de la spec `live-unslop`
 - [ ] 5.2 Ajouter la reprise et la retouche dans la boucle, et vérifier avec un faux modèle que la phrase refusée n'est jamais envoyée au navigateur
 - [ ] 5.3 Ajouter le plafond et les marques, et vérifier qu'une règle impossible à satisfaire ne bloque pas le chapitre
-- [ ] 5.4 Ajouter le juge de paragraphe avec sa limite de 3 s, et vérifier les cas accepté, refusé et trop lent
-- [ ] 5.5 Ajouter le journal des refus et le retour à l'original, et vérifier avec Playwright
-- [ ] 5.6 Ajouter le calibrage, et vérifier avec deux chapitres aimés et deux chapitres artificiels que les fréquences sont ramenées à la même longueur
+- [ ] 5.4 Ajouter le journal des refus et le retour à l'original, et vérifier avec Playwright
+- [ ] 5.5 Écrire le skill de départ `skills/unslop-fr` avec ses règles en français, et vérifier par un test que chaque règle refuse son exemple et accepte son contre-exemple
+- [ ] 5.6 Ajouter l'écran des règles (ajouter, modifier, désactiver), et vérifier qu'un changement de l'utilisateur survit à une mise à jour du skill de départ
+- [ ] 5.7 Accepter les mots dictés, et vérifier par des tests une expression bannie dictée, la même expression inventée par le modèle et une réplique dictée
+- [ ] 5.8 Ajouter l'index des répétitions, et vérifier avec trente chapitres que le contrôle d'une phrase reste sous 5 ms
 
-## 6. Skills
+## 6. Mode HRP
 
-- [ ] 6.1 Ajouter l'import GitHub et par fichier avec version figée, et vérifier avec `samber/cc-skills`, un dépôt sans `SKILL.md` et un `.zip` trop gros
-- [ ] 6.2 Ajouter les rôles et la priorité, et vérifier par un test que le skill le plus haut gagne
-- [ ] 6.3 Ajouter la conversion en règles et l'écran de validation, et vérifier avec `humaniseur-fr` que chaque règle cite son extrait et qu'aucune ne s'applique avant validation
-- [ ] 6.4 Ajouter le skill lancé sur un chapitre avec comparaison, et vérifier que l'original reste choisi par défaut
-- [ ] 6.5 Importer le skill de style personnel, et vérifier à la lecture sur trois chapitres de « Non plus »
+- [ ] 6.1 Ajouter le champ unique, les deux brouillons et le retour au mode Histoire, et vérifier au clavier, au doigt et avec un lecteur d'écran
+- [ ] 6.2 Ajouter la lecture des doubles parenthèses, et vérifier par des tests les cas fermé, multiple et non fermé
+- [ ] 6.3 Ajouter les réponses dans le fil avec les chapitres cités, et vérifier par un test que le contexte du rédacteur ne contient aucun échange HRP
+- [ ] 6.4 Ajouter les consignes avec portée, validation et annulation, et vérifier qu'une consigne annulée disparaît du contexte
+- [ ] 6.5 Ajouter l'intervention pendant l'écriture, et vérifier que le texte déjà affiché ne change pas
 
-## 7. Mode HRP
+## 7. Mobile et serveur
 
-- [ ] 7.1 Ajouter le champ unique, les deux brouillons et le retour au mode Histoire, et vérifier au clavier, au doigt et avec un lecteur d'écran
-- [ ] 7.2 Ajouter la lecture des doubles parenthèses, et vérifier par des tests les cas fermé, multiple et non fermé
-- [ ] 7.3 Ajouter les réponses dans le fil avec les chapitres cités, et vérifier par un test que le contexte du rédacteur ne contient aucun échange HRP
-- [ ] 7.4 Ajouter les consignes avec portée, validation et annulation, et vérifier qu'une consigne annulée disparaît du contexte
-- [ ] 7.5 Ajouter l'intervention pendant l'écriture, et vérifier que le texte déjà affiché ne change pas
-
-## 8. Goût personnel et retouches
-
-- [ ] 8.1 Ajouter la sélection d'un passage avec « Refaire », et vérifier que le reste du chapitre ne change pas d'un caractère
-- [ ] 8.2 Ajouter « J'adore », « Slop » et « Écrire comme ça », et vérifier au doigt et au clavier qu'aucune règle ne change sans validation
-- [ ] 8.3 Envoyer les extraits modèles au rédacteur, et vérifier par un test qu'une phrase recopiée est refusée
-- [ ] 8.4 Ajouter l'index des répétitions, et vérifier avec trente chapitres que le contrôle d'une phrase reste sous 5 ms
-
-## 9. Mobile et serveur
-
-- [ ] 9.1 Rendre l'app installable, et vérifier sur iPhone ou Android à 360 px avec le clavier ouvert
-- [ ] 9.2 Ajouter la sauvegarde et la restauration, et vérifier l'aller-retour sur une base vide
-- [ ] 9.3 Déployer avec Docker Compose et Caddy en HTTPS sur le VPS, et vérifier que le texte arrive en continu à travers Caddy et que la base n'est pas joignable depuis Internet
-- [ ] 9.4 Écrire deux chapitres de bout en bout sur la version déployée, un depuis l'ordinateur et un depuis le téléphone, et noter les défauts
+- [ ] 7.1 Rendre l'app installable, et vérifier sur iPhone ou Android à 360 px avec le clavier ouvert
+- [ ] 7.2 Ajouter la sauvegarde et la restauration, et vérifier l'aller-retour sur une base vide
+- [ ] 7.3 Déployer avec Docker Compose et Caddy en HTTPS sur le VPS, et vérifier que le texte arrive en continu à travers Caddy et que la base n'est pas joignable depuis Internet
+- [ ] 7.4 Écrire deux chapitres de bout en bout sur la version déployée, un depuis l'ordinateur et un depuis le téléphone, et noter les défauts
 
 ## Workflow follow-up
 
 - Accepter ADR-0001, ADR-0002, ADR-0003 et ADR-0007 avant de commencer.
 - Après l'archivage, reporter les en-têtes selon `docs/tracabilite.md`, puis lancer `sara check` et `adr-check`.
-- Relire les changements `add-story-memory`, `add-creative-team`, `add-scene-images` et `add-voice` avec ce que cette étape a appris.
+- Relire les changements `add-skills-and-taste`, `add-story-memory`, `add-creative-team`, `add-scene-images` et `add-voice` avec ce que cette étape a appris.

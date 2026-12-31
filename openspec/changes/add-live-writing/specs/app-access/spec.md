@@ -57,5 +57,5 @@ L'app MUST exporter toutes les données dans un fichier et les restaurer dans un
 
 #### Scenario: Restauration
 - **WHEN** l'utilisateur importe sa sauvegarde dans une installation vide
-- **THEN** il retrouve ses histoires, variantes, skills, règles et notes HRP
+- **THEN** il retrouve toutes ses données, dont ses histoires, variantes, règles et notes HRP
 - **AND** l'app lui demande de saisir ses clés à nouveau

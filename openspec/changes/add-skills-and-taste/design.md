@@ -1,0 +1,54 @@
+# Design
+
+## Context
+
+La boucle d'écriture, les règles et le skill de départ existent depuis `add-live-writing`. Ce changement y ajoute les skills importés, le juge et le goût personnel.
+
+## Goals / Non-Goals
+
+**Goals:**
+
+- Ajouter des contrôles sans créer une deuxième boucle d'écriture.
+- Garder le même format pour le skill de départ et les skills importés.
+
+**Non-Goals:**
+
+- Exécuter le code d'un skill.
+- Changer une règle sans validation.
+
+## Decisions
+
+### Juge dans la boucle
+
+```text
+dictée ─► contexte ─► rédacteur ─► tampon ─► règles ─► juge ─► base ─► écran
+                          ▲                    │         │
+                          └── reprise ou retouche ◄──────┘
+```
+
+À la fin d'un paragraphe, la boucle l'envoie au petit modèle si un skill a des critères. Le rédacteur continue pendant ce temps. Avec le juge actif, le texte s'affiche par paragraphes.
+
+### Contexte
+
+Les skills de style, puis les extraits modèles, passent avant la fiche de l'histoire : ce sont les parties les plus stables, pour le cache des providers.
+
+### Données
+
+| Table | Contenu |
+|---|---|
+| `skills`, `skill_versions` | origine, version, fichiers texte |
+| `rules` | ajoute l'extrait source et l'état de validation |
+| `taste` | extraits modèles et réactions, avec leur passage |
+
+### Sécurité
+
+Un skill ne donne aucun pouvoir à un modèle : les modèles de cette étape n'ont aucun outil.
+
+## Risks / Trade-offs
+
+- [Un skill anglais donne des règles inutiles en français] → la conversion écarte les expressions anglaises et le signale.
+- [Le juge ralentit l'affichage] → limite de 3 s, puis la marque « non vérifié ».
+
+## Open Questions
+
+- Le seuil de 3 s pour le juge est-il agréable à l'usage ? C'est un réglage, sans effet sur l'architecture.

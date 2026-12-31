@@ -1,0 +1,24 @@
+# Tasks
+
+## 1. Skills
+
+- [ ] 1.1 Ajouter l'import GitHub et par fichier avec version figée, et vérifier avec `samber/cc-skills`, un dépôt sans `SKILL.md` et un `.zip` trop gros
+- [ ] 1.2 Ajouter les rôles et la priorité, et vérifier par un test que le skill le plus haut gagne
+- [ ] 1.3 Ajouter la conversion en règles et l'écran de validation, et vérifier avec `humaniseur-fr` que chaque règle cite son extrait et qu'aucune ne s'applique avant validation
+- [ ] 1.4 Ajouter le skill lancé sur un chapitre avec comparaison, et vérifier que l'original reste choisi par défaut
+- [ ] 1.5 Importer le skill de style personnel, et vérifier à la lecture sur trois chapitres de « Non plus »
+
+## 2. Juge et calibrage
+
+- [ ] 2.1 Ajouter le juge de paragraphe avec sa limite de 3 s, et vérifier les cas accepté, refusé et trop lent, et qu'une phrase dictée n'est jamais corrigée
+- [ ] 2.2 Ajouter le calibrage, et vérifier avec deux chapitres aimés et deux chapitres artificiels que les fréquences sont ramenées à la même longueur
+
+## 3. Goût personnel
+
+- [ ] 3.1 Ajouter « J'adore », « Slop » et « Écrire comme ça », et vérifier au doigt et au clavier qu'aucune règle ne change sans validation
+- [ ] 3.2 Envoyer les extraits modèles au rédacteur, et vérifier par un test qu'une phrase recopiée est refusée
+
+## Workflow follow-up
+
+- Commencer après l'archivage de `add-live-writing`.
+- Après l'archivage, reporter les en-têtes selon `docs/tracabilite.md`, puis lancer `sara check` et `adr-check`.
