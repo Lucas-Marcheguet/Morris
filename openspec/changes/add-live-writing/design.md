@@ -98,7 +98,7 @@ Les changements de l'utilisateur sont enregistrés en base, par-dessus la liste 
 
 ### Service de vérification
 
-Un conteneur Python exécute les vérificateurs. L'app l'appelle en HTTP sur un réseau interne, sans accès à Internet ni à la base.
+Un conteneur Python exécute les vérificateurs. L'app l'appelle en HTTP sur un réseau interne, sans accès à Internet ni à la base. Son image est fixe : image de base épinglée par son empreinte, bibliothèques verrouillées par uv, rien d'installé à l'exécution.
 
 Au début d'un chapitre, l'app lui envoie les règles actives, la dictée et les chapitres choisis. Le service construit l'index des répétitions et le garde en mémoire. Ensuite, chaque appel envoie une phrase et reçoit la liste des refus avec leur raison.
 
