@@ -1,3 +1,10 @@
+---
+id: SPEC-0018
+type: spec
+name: Demandes d'images
+justified_by: [ADR-0003]
+---
+
 # Spec Delta
 
 ## Purpose

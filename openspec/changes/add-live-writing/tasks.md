@@ -74,5 +74,5 @@
 ## Workflow follow-up
 
 - Accepter ADR-0001, ADR-0002 et ADR-0003 avant de commencer.
-- Après l'archivage, ajouter l'en-tête `id`, `type: spec`, `name` et `justified_by` à chaque nouvelle spec, puis lancer `sara check` et `adr-check`.
+- Après l'archivage, reporter les en-têtes selon `docs/tracabilite.md`, puis lancer `sara check` et `adr-check`.
 - Relire les changements `add-story-memory`, `add-creative-team`, `add-scene-images` et `add-voice` avec ce que cette étape a appris.

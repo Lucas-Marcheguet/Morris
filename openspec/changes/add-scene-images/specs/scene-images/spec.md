@@ -1,3 +1,9 @@
+---
+id: SPEC-0016
+type: spec
+name: Images de décor
+---
+
 # Spec Delta
 
 ## Purpose

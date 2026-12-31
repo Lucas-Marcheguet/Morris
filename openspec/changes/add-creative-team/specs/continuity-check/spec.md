@@ -1,3 +1,10 @@
+---
+id: SPEC-0015
+type: spec
+name: Contrôle de continuité
+justified_by: [ADR-0002]
+---
+
 # Spec Delta
 
 ## Purpose

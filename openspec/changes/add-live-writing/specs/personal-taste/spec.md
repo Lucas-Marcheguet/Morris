@@ -1,3 +1,10 @@
+---
+id: SPEC-0005
+type: spec
+name: Goût personnel
+justified_by: [ADR-0002]
+---
+
 # Spec Delta
 
 ## Purpose

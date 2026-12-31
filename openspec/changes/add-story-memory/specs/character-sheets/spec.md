@@ -1,3 +1,10 @@
+---
+id: SPEC-0008
+type: spec
+name: Fiches de personnages
+justified_by: [ADR-0006]
+---
+
 # Spec Delta
 
 ## Purpose

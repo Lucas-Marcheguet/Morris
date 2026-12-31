@@ -1,3 +1,10 @@
+---
+id: SPEC-0009
+type: spec
+name: Graphe de l'histoire
+justified_by: [ADR-0004, ADR-0006]
+---
+
 # Spec Delta
 
 ## Purpose

@@ -1,3 +1,10 @@
+---
+id: SPEC-0011
+type: spec
+name: Vérifications de l'histoire
+justified_by: [ADR-0006]
+---
+
 # Spec Delta
 
 ## Purpose

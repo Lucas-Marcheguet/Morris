@@ -1,3 +1,9 @@
+---
+id: SPEC-0019
+type: spec
+name: Générateurs d'images
+---
+
 # Spec Delta
 
 ## Purpose

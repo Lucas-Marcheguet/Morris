@@ -1,3 +1,10 @@
+---
+id: SPEC-0013
+type: spec
+name: Équipe créative
+justified_by: [ADR-0005]
+---
+
 # Spec Delta
 
 ## Purpose

@@ -1,3 +1,10 @@
+---
+id: SPEC-0012
+type: spec
+name: Vie hors champ
+justified_by: [ADR-0004]
+---
+
 # Spec Delta
 
 ## Purpose

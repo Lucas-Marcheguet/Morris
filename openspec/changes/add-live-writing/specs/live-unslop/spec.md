@@ -1,3 +1,10 @@
+---
+id: SPEC-0002
+type: spec
+name: Unslop en direct
+justified_by: [ADR-0002]
+---
+
 # Spec Delta
 
 ## Purpose

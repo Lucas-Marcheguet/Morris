@@ -1,3 +1,10 @@
+---
+id: SPEC-0017
+type: spec
+name: Direction artistique
+justified_by: [ADR-0005]
+---
+
 # Spec Delta
 
 ## Purpose

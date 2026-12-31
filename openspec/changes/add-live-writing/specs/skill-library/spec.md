@@ -1,3 +1,9 @@
+---
+id: SPEC-0006
+type: spec
+name: Bibliothèque de skills
+---
+
 # Spec Delta
 
 ## Purpose

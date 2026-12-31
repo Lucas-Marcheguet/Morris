@@ -1,3 +1,10 @@
+---
+id: SPEC-0014
+type: spec
+name: Direction de scène
+justified_by: [ADR-0002, ADR-0005]
+---
+
 # Spec Delta
 
 ## Purpose

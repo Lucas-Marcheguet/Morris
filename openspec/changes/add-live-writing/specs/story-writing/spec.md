@@ -1,3 +1,10 @@
+---
+id: SPEC-0007
+type: spec
+name: Écriture d'histoires
+justified_by: [ADR-0001, ADR-0002, ADR-0003]
+---
+
 # Spec Delta
 
 ## Purpose

@@ -1,3 +1,10 @@
+---
+id: SPEC-0003
+type: spec
+name: Connexions aux modèles
+justified_by: [ADR-0002]
+---
+
 # Spec Delta
 
 ## Purpose

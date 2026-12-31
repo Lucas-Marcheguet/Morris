@@ -1,3 +1,9 @@
+---
+id: SPEC-0010
+type: spec
+name: Résumés par niveaux
+---
+
 # Spec Delta
 
 ## Purpose

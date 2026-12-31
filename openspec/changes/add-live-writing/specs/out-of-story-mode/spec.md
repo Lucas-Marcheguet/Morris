@@ -1,3 +1,10 @@
+---
+id: SPEC-0004
+type: spec
+name: Mode HRP
+justified_by: [ADR-0003]
+---
+
 # Spec Delta
 
 ## Purpose
