@@ -46,6 +46,28 @@ Chaque valeur d'une mécanique MUST pouvoir venir d'un dé, de l'utilisateur ou 
 - **WHEN** l'IA propose une valeur hors des limites
 - **THEN** l'app la refuse et en demande une autre
 
+### Requirement: Lancer du dé par le joueur
+Quand une valeur vient du dé, le joueur MUST lancer le jet en cliquant sur le dé. L'app MUST animer le lancer et finir sur la face tirée. Elle MUST NOT commencer le chapitre avant le résultat.
+
+#### Scenario: Avant le clic
+- **WHEN** une tentative demande un jet
+- **THEN** l'app montre le dé et attend le clic du joueur
+
+#### Scenario: Clic sur le dé
+- **WHEN** le joueur clique sur le dé
+- **THEN** l'animation joue et s'arrête sur le résultat, puis le chapitre commence
+
+### Requirement: Nombre de faces
+L'IA MUST choisir le nombre de faces du dé. Le joueur MUST pouvoir le changer avant de lancer. L'app MUST alors déplacer le seuil de réussite pour garder la probabilité la plus proche.
+
+#### Scenario: Dé changé par le joueur
+- **WHEN** l'IA propose un dé à 20 faces et le joueur en choisit 6
+- **THEN** le jet donne un nombre de 1 à 6
+
+#### Scenario: Seuil qui suit le dé
+- **WHEN** le jet réussit à 11 ou plus sur 20 faces et le joueur choisit 6 faces
+- **THEN** le jet réussit à 4 ou plus
+
 ### Requirement: Résultat calculé avant l'écriture
 L'app MUST calculer le résultat avant le chapitre et le donner au rédacteur. Quand la dictée fixe elle-même le résultat, la dictée MUST l'emporter.
 
