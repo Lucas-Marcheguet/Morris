@@ -1,4 +1,3 @@
-addopts
 codegraph
 d'unslop
 deslop
@@ -9,7 +8,6 @@ gitleaks
 Graphiti
 healthcheck
 humaniseur
-importlib
 isready
 l'unslop
 lefthook

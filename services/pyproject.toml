@@ -12,8 +12,7 @@ package = false
 [tool.ruff]
 line-length = 100
 target-version = "py314"
-src = ["services/dispatcher", "services/sandbox"]
-extend-exclude = [".agents", ".next", "node_modules"]
+src = ["dispatcher", "sandbox"]
 
 [tool.ruff.lint]
 select = [
@@ -39,6 +38,5 @@ select = [
 "**/tests/**" = ["PLR2004", "S101", "S310"]
 
 [tool.pytest.ini_options]
-testpaths = ["services"]
-pythonpath = ["services/dispatcher", "services/sandbox"]
-addopts = "--import-mode=importlib"
+testpaths = ["."]
+pythonpath = ["dispatcher", "sandbox"]
