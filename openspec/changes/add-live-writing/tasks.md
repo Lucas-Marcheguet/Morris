@@ -17,7 +17,7 @@
 
 ## 3. Connexions aux modèles
 
-- [ ] 3.1 Ajouter les providers connus et le provider compatible OpenAI, et vérifier l'ajout avec un faux serveur, puis avec une vraie clé Mistral
+- [ ] 3.1 Ajouter les providers et leurs modèles saisis librement, et vérifier avec un faux serveur, puis une vraie clé Mistral, qu'un second modèle s'ajoute sans ressaisir la clé
 - [ ] 3.2 Ajouter la mesure des capacités, et vérifier que Mistral est noté « continue un texte » et Claude « ne continue pas »
 - [ ] 3.3 Ajouter les tokens, le coût estimé et le plafond mensuel, et vérifier par un test que le plafond bloque un nouveau chapitre sans couper celui en cours
 

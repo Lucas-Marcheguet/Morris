@@ -99,7 +99,7 @@ Un index garde les suites de quatre mots porteurs de sens, réduits à leur raci
 | Table | Contenu |
 |---|---|
 | `stories` | titre, fiche, réglages |
-| `story_models` | un modèle par rôle ; deux rôles à cette étape, d'autres avec l'équipe artistique |
+| `story_models` | pour chaque rôle, un modèle de `models` ; deux rôles à cette étape, d'autres avec l'équipe artistique |
 | `messages` | type `story` ou `ooc` (`image` plus tard), texte, échange HRP parent |
 | `chapters` | dictée, variante choisie, état |
 | `variants` | texte, modèle, tokens, coût estimé |
@@ -109,7 +109,8 @@ Un index garde les suites de quatre mots porteurs de sens, réduits à leur raci
 | `rules` | type, contenu, extrait source, état de validation |
 | `phrase_index` | suites de mots déjà utilisées, avec leur chapitre |
 | `taste` | extraits modèles et réactions, avec leur passage |
-| `connections` | provider, adresse, clé chiffrée, capacités mesurées |
+| `providers` | nom, type, adresse, clé chiffrée |
+| `models` | provider, nom du modèle, capacités mesurées, prix |
 
 ### Sécurité
 

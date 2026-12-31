@@ -14,7 +14,7 @@ Permet d'écrire avec n'importe quel provider en ligne, de changer de modèle à
 ## ADDED Requirements
 
 ### Requirement: Ajout d'un provider
-L'app MUST permettre d'ajouter un provider connu avec une clé, ou un provider compatible OpenAI avec son adresse, sa clé et le nom de ses modèles.
+L'app MUST permettre d'ajouter un provider connu avec une clé, ou un provider compatible OpenAI avec son adresse et sa clé. L'utilisateur MUST pouvoir préciser librement, par leur nom, les modèles de chaque provider.
 
 #### Scenario: Provider personnalisé
 - **WHEN** l'utilisateur saisit une adresse compatible OpenAI, une clé et un modèle
@@ -23,6 +23,10 @@ L'app MUST permettre d'ajouter un provider connu avec une clé, ou un provider c
 #### Scenario: Clé refusée
 - **WHEN** le provider refuse la clé pendant le test
 - **THEN** l'app affiche l'erreur du provider et n'enregistre pas la connexion
+
+#### Scenario: Nouveau modèle
+- **WHEN** l'utilisateur ajoute un nom de modèle à un provider déjà enregistré
+- **THEN** l'app le teste et le rend disponible, sans redemander la clé
 
 ### Requirement: Capacités mesurées
 L'app MUST tester si un modèle sait écrire en continu et continuer un texte commencé, puis choisir la méthode de correction selon le résultat.
@@ -33,7 +37,7 @@ L'app MUST tester si un modèle sait écrire en continu et continuer un texte co
 - **AND** l'app l'indique à côté du modèle
 
 ### Requirement: Deux rôles de modèles
-L'app MUST utiliser un rédacteur pour l'histoire et un petit modèle pour juger, convertir les skills et répondre en HRP. Chaque histoire MUST pouvoir changer les deux.
+L'app MUST utiliser un rédacteur pour l'histoire et un petit modèle pour juger, convertir les skills et répondre en HRP. Chaque histoire MUST pouvoir changer les deux, et les prendre chez des providers différents.
 
 #### Scenario: Changement de rédacteur
 - **WHEN** l'utilisateur change de rédacteur au milieu d'une histoire
