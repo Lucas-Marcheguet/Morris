@@ -45,7 +45,7 @@
 
 ## 6. Unslop en direct
 
-- [ ] 6.1 Ajouter l'image de sandbox et le répartiteur à Docker Compose, et vérifier qu'une sandbox ne joint ni Internet, ni la base, ni le répartiteur, ni Docker
+- [ ] 6.1 Ajouter l'image de sandbox et le répartiteur à Docker Compose, et vérifier qu'une sandbox tourne avec gVisor et ne joint ni Internet, ni la base, ni le répartiteur, ni Docker
 - [ ] 6.2 Écrire les vérificateurs des sept types de règles dans `skills/unslop-fr/scripts`, et vérifier avec pytest chaque scénario de la spec `live-unslop`
 - [ ] 6.3 Ajouter la reprise et la retouche dans la boucle, et vérifier avec un faux modèle que la phrase refusée n'est jamais envoyée au navigateur
 - [ ] 6.4 Ajouter le plafond et les marques, et vérifier qu'une règle impossible à satisfaire ne bloque pas le chapitre
@@ -75,6 +75,6 @@
 
 ## Workflow follow-up
 
-- Accepter les ADR-0001, 0002, 0003, 0007, 0008, 0010 à 0015 et 0017 avant de commencer.
+- Accepter les ADR-0001, 0002, 0003, 0007, 0008, 0010 à 0015, 0017 et 0019 avant de commencer.
 - Après l'archivage, reporter les en-têtes selon `docs/tracabilite.md`, puis lancer `sara check` et `adr-check`.
 - Relire les changements `add-skills-and-taste`, `add-story-memory`, `add-creative-team`, `add-scene-images`, `add-voice`, `add-game-mechanics` et `add-book-export` avec ce que cette étape a appris.

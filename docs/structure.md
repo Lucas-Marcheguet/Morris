@@ -35,7 +35,7 @@ Les dossiers de `web/src/server/`, `web/src/lib/`, `web/tests/e2e/` et `skills/u
 | `caddy` | HTTPS | `front` |
 | `app` | Interface et serveur | `front`, `data`, `control`, `verify` |
 | `db` | PostgreSQL et pgvector | `data` |
-| `dispatcher` | Crée les sandbox | `control`, `docker` |
+| `dispatcher` | Crée les sandbox, avec gVisor | `control`, `docker` |
 | `socket-proxy` | Filtre l'accès à Docker | `docker` |
 | `sandbox` | Construit l'image, sans conteneur | `verify` |
 

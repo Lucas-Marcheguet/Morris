@@ -53,7 +53,7 @@ L'app envoie la règle et les chapitres choisis à une sandbox, qui rend les phr
 
 Les modèles de cette étape n'ont aucun outil. Un skill ne leur donne donc aucun pouvoir.
 
-Un script importé tourne dans une sandbox de vérification :
+Un script importé tourne dans une sandbox de vérification, isolée par gVisor (ADR-0019) :
 
 - conteneur sans sortie réseau, sans secret et sans accès à la base ;
 - système de fichiers en lecture seule, utilisateur sans privilège ;
@@ -69,5 +69,4 @@ Format d'appel : le script reçoit en JSON la phrase et son contexte, et rend en
 
 ## Open Questions
 
-- L'isolement du conteneur suffit-il, ou faut-il gVisor ou nsjail pour les scripts importés ?
 - Le seuil de 3 s pour le juge est-il agréable à l'usage ? C'est un réglage, sans effet sur l'architecture.

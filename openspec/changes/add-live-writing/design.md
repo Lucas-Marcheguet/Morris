@@ -119,9 +119,9 @@ Les vérificateurs tournent dans des sandbox Python. Leur image est fixe : image
 - retire une sandbox en trop après 10 minutes sans usage ;
 - supprime au démarrage les sandbox restées d'une exécution précédente.
 
-Le nombre maximal et le délai se règlent par des variables d'environnement. Au maximum, la demande attend qu'une sandbox se libère.
+Le nombre maximal, le délai et le moteur (`SANDBOX_RUNTIME`, `runsc` par défaut) se règlent par des variables d'environnement. Au maximum, la demande attend qu'une sandbox se libère.
 
-**Chaque sandbox** : utilisateur sans privilège, système de fichiers en lecture seule, mémoire et processeur limités, aucun secret. Elle n'est reliée qu'au réseau de vérification, sans accès à Internet, à la base, au répartiteur ni à Docker.
+**Chaque sandbox** : moteur gVisor (ADR-0019), utilisateur sans privilège, système de fichiers en lecture seule, mémoire et processeur limités, aucun secret. Elle n'est reliée qu'au réseau de vérification, sans accès à Internet, à la base, au répartiteur ni à Docker.
 
 **Un chapitre** réserve une sandbox. L'app lui envoie les règles actives, la dictée et les chapitres choisis, et elle construit l'index des répétitions. Ensuite, chaque appel envoie une phrase et reçoit la liste des refus avec leur raison. À la fin, l'app rend la sandbox, qui oublie tout.
 
@@ -174,3 +174,12 @@ Next.js, React, AI SDK, PostgreSQL, Caddy, Drizzle, Vitest, Playwright. Côté v
 ## Migration Plan
 
 Aucune donnée à migrer. Pour revenir en arrière, redéployer la version précédente : les migrations de base de cette étape ne font qu'ajouter des tables ou des colonnes.
+
+## Open Questions
+
+À trancher avant d'écrire le répartiteur et la sandbox :
+
+- Que devient une sandbox réservée quand l'app s'arrête sans la rendre ? Sans échéance, trois réservations perdues bloquent tous les chapitres.
+- Un script importé tourne-t-il dans la sandbox du chapitre, qui contient la dictée, ou dans une sandbox à part ?
+- La sandbox offre-t-elle une route par type de tâche, ou une seule route qui exécute une tâche ?
+- Quelle durée maximale pour une phrase, et pour une tâche longue comme l'essai d'une règle ?
