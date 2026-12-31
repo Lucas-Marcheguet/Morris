@@ -2,7 +2,7 @@
 
 ## Why
 
-Après quelques dizaines de chapitres, l'histoire ne tient plus dans le contexte du modèle. Des résumés seuls perdent les causes, les secrets et les indices, qui sont justement ce qui tient une intrigue comme « Non plus ».
+Après quelques dizaines de chapitres, l'histoire ne tient plus dans le contexte du modèle. Des résumés seuls perdent les causes, les secrets et les indices, qui tiennent une intrigue comme « Non plus ».
 
 ## What Changes
 
@@ -35,14 +35,17 @@ Hors périmètre : agents qui préparent la scène, contrôle de continuité pen
 ### Modified Capabilities
 
 - `skill-library`: skills autorisés à lire l'histoire et appel avec `$`.
-- `out-of-story-mode`: consultation du graphe, modification des fiches et correction rétroactive.
+- `out-of-story-mode`: consultation du graphe, modification des fiches, correction rétroactive et commandes.
+- `story-writing`: contexte fait de résumés et de chapitres récents.
+- `model-connections`: modèle pour la recherche par le sens.
 
 ## Impact
 
 - Dépend de `add-live-writing` et `add-skills-and-taste`, archivés.
 - Décisions à accepter : ADR-0004 et ADR-0006.
-- Les tests d'univers et les mesures de style tournent dans les sandbox (ADR-0008, ADR-0009).
+- Les tests d'univers et les mesures de style tournent dans les sandbox (ADR-0008 et 0009).
 - Le modèle du graphe et les consignes d'extraction partent de Topo-Narrator (Apache 2.0), adaptés en TypeScript. Garder sa licence et signaler les modifications.
 - Le skill `vie-hors-champ` est déjà rédigé dans `skills/`.
-- Quelques appels du petit modèle après chaque chapitre.
-- `design.md` et `tasks.md` seront écrits après l'étape 1, une fois connus la vraie longueur des chapitres et le coût des appels.
+- Les branches (« Repartir d'un choix ») demandent un modèle de données que `add-live-writing` n'a pas. Le design doit le prévoir, avec la migration.
+- Quelques appels au petit modèle après chaque chapitre.
+- `design.md` et `tasks.md` seront écrits après `add-live-writing`, une fois connus la longueur des chapitres et le coût des appels.

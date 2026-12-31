@@ -2,7 +2,7 @@
 id: SPEC-0003
 type: spec
 name: Connexions aux modèles
-justified_by: [ADR-0002]
+justified_by: [ADR-0002, ADR-0012]
 ---
 
 # Spec Delta
@@ -36,8 +36,8 @@ L'app MUST tester si un modèle sait écrire en continu et continuer un texte co
 - **THEN** le modèle reste utilisable comme rédacteur, avec la retouche par le petit modèle
 - **AND** l'app l'indique à côté du modèle
 
-### Requirement: Deux rôles de modèles
-L'app MUST utiliser un rédacteur pour l'histoire et un petit modèle pour retoucher les phrases refusées et répondre en HRP. Chaque histoire MUST pouvoir changer les deux, et les prendre chez des providers différents.
+### Requirement: Un modèle par rôle
+L'app MUST confier chaque tâche à un rôle, et chaque histoire MUST pouvoir choisir le modèle de chaque rôle, chez des providers différents. Cette étape a deux rôles : le rédacteur pour l'histoire, et le petit modèle pour retoucher les phrases refusées et répondre en HRP.
 
 #### Scenario: Changement de rédacteur
 - **WHEN** l'utilisateur change de rédacteur au milieu d'une histoire

@@ -2,7 +2,7 @@
 
 ## Why
 
-Les apps de roleplay existantes corrigent le slop après coup, ou pas du tout. Cette première étape donne une app utilisable tous les jours : dicter, lire un chapitre déjà nettoyé, et parler hors de l'histoire dans le même champ.
+Les apps de roleplay corrigent le slop après coup, ou pas du tout. Cette étape donne une app utilisable tous les jours : dicter, lire un chapitre nettoyé et parler hors de l'histoire dans le même champ.
 
 ## What Changes
 
@@ -32,6 +32,6 @@ Aucune.
 
 ## Impact
 
-- Nouveau projet Next.js, base PostgreSQL, Docker Compose sur un VPS, avec un répartiteur et des sandbox Python de vérification.
-- Décisions à accepter avant de coder : ADR-0001, ADR-0002, ADR-0003, ADR-0007, ADR-0008 et ADR-0010.
+- Nouveau projet Next.js et PostgreSQL, avec Docker Compose, Caddy, un répartiteur et des sandbox Python.
+- Décisions à accepter avant de coder : ADR-0001, 0002, 0003, 0007, 0008 et 0010 à 0015.
 - Coût : le VPS et les appels aux modèles. Chaque coupure renvoie le contexte du chapitre.

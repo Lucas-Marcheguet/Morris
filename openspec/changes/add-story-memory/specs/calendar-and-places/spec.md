@@ -2,7 +2,7 @@
 id: SPEC-0024
 type: spec
 name: Calendrier et lieux
-justified_by: [ADR-0004, ADR-0006, ADR-0008]
+justified_by: [ADR-0004, ADR-0006, ADR-0013]
 ---
 
 # Spec Delta

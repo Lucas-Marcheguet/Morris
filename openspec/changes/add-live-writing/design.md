@@ -8,7 +8,7 @@ Projet neuf. Les contraintes qui pèsent sur l'architecture :
 - le téléphone peut couper la connexion à tout moment ;
 - certains modèles continuent un texte commencé (Mistral, DeepSeek), d'autres non (Claude depuis la 4.6).
 
-Un prototype avec un faux modèle a coupé et repris deux phrases fautives. La vérification de 2 340 mots a pris 3,5 ms. Rien n'a encore été testé avec un vrai modèle : c'est le rôle du groupe 1 des tâches.
+Un prototype avec un faux modèle a coupé et repris deux phrases fautives. La vérification de 2 340 mots a pris 3,5 ms. Rien n'a encore été testé avec un vrai modèle. C'est le rôle du groupe 1 des tâches.
 
 ## Goals / Non-Goals
 
@@ -49,6 +49,7 @@ Le texte s'affiche par phrases.
 - **Reprise :** nouvel appel avec le texte accepté comme début de réponse, et une consigne courte qui donne la raison du refus. L'app retire du flux un éventuel doublon des derniers mots.
 - **Retouche :** le petit modèle reçoit les deux phrases précédentes, la phrase refusée et la raison. Le flux principal reste dans le tampon.
 - Une phrase de remplacement refusée compte dans le plafond.
+- Avec la retouche, le rédacteur a déjà continué après la phrase refusée. La suite peut en dépendre.
 
 ### Génération en tâche de fond
 
@@ -123,7 +124,7 @@ Si le répartiteur ou la sandbox ne répond pas, la boucle continue et marque le
 
 ### Répétitions entre chapitres
 
-La sandbox construit au début de chaque chapitre un index qui garde les suites de quatre mots porteurs de sens, réduits à leur racine, pour les versions choisies des chapitres. Une phrase est comparée à cet index avant l'affichage. Les répliques comptent, mais les mots grammaticaux et les noms de la fiche sont ignorés. Une image reformulée avec d'autres mots échappe à l'index : c'est une limite acceptée.
+La sandbox construit au début de chaque chapitre un index qui garde les suites de quatre mots porteurs de sens, réduits à leur racine, pour les versions choisies des chapitres. Une phrase est comparée à cet index avant l'affichage. Les répliques comptent, mais les mots grammaticaux et les noms de la fiche sont ignorés. L'index ne repère pas une image reformulée avec d'autres mots. Nous acceptons cette limite.
 
 ### Données
 
@@ -145,7 +146,7 @@ La sandbox construit au début de chaque chapitre un index qui garde les suites 
 - Login propre à l'app : un mot de passe haché dans les variables d'environnement et une session dans un cookie `HttpOnly`, `Secure`, `SameSite=Strict`.
 - Clés chiffrées en AES-256-GCM. La clé maîtresse reste dans les variables d'environnement.
 - Adresses sortantes en HTTPS seulement. L'adresse IP est contrôlée après la résolution DNS et à chaque redirection.
-- Un chapitre ne donne aucun pouvoir à un modèle : les modèles de cette étape n'ont aucun outil. Un changement HRP est une proposition que l'app applique après validation.
+- Les modèles de cette étape n'ont aucun outil. Un chapitre ne leur donne donc aucun pouvoir. Un changement HRP est une proposition que l'app applique après validation.
 
 ### Dépendances
 

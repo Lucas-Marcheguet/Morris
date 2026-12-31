@@ -86,7 +86,7 @@ L'app MUST afficher le graphe, avec des filtres par personnage, par type et par 
 - **THEN** l'app affiche les mêmes éléments en liste, avec leurs liens
 
 ### Requirement: Conditions sur les pistes
-L'utilisateur et l'équipe MUST pouvoir écrire des conditions sur une piste, au format `attribut: valeur` : chapitre au plus tôt, chapitre au plus tard, événement attendu ou attribut d'un personnage.
+L'utilisateur MUST pouvoir écrire des conditions sur une piste, au format `attribut: valeur` : chapitre au plus tôt, chapitre au plus tard, événement attendu ou attribut d'un personnage.
 
 #### Scenario: Piste liée à une relation
 - **WHEN** une piste porte `au plus tôt: chapitre 8` et `si: relation de Daphné ≥ complices`

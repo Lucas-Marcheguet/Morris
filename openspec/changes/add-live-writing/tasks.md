@@ -15,12 +15,15 @@
 - [ ] 2.3 Ajouter le chiffrement des clés, et vérifier par un test qu'aucune réponse de l'API ne contient une clé
 - [ ] 2.4 Ajouter le contrôle des adresses sortantes, et vérifier par des tests les adresses privées, les redirections et les noms qui pointent vers une adresse locale
 - [ ] 2.5 Ajouter des journaux sans contenu, et vérifier par un test qu'une erreur de génération n'y laisse ni texte ni clé
+- [ ] 2.6 Afficher chapitres et réponses sans exécuter leur contenu, et vérifier par un test qu'une balise `<script>` écrite par un faux modèle ne s'exécute pas
 
 ## 3. Connexions aux modèles
 
 - [ ] 3.1 Ajouter les providers et leurs modèles saisis librement, et vérifier avec un faux serveur, puis une vraie clé Mistral, qu'un second modèle s'ajoute sans ressaisir la clé
 - [ ] 3.2 Ajouter la mesure des capacités, et vérifier que Mistral est noté « continue un texte » et Claude « ne continue pas »
 - [ ] 3.3 Ajouter les tokens, le coût estimé et le plafond mensuel, et vérifier par un test que le plafond bloque un nouveau chapitre sans couper celui en cours
+- [ ] 3.4 Ajouter le choix du modèle de chaque rôle par histoire, et vérifier que le chapitre suivant utilise le nouveau modèle avec le même contexte
+- [ ] 3.5 Ajouter « Réessayer » et « Continuer avec un autre modèle », et vérifier avec un faux provider limité que le texte accepté est gardé
 
 ## 4. Écriture
 
@@ -54,6 +57,7 @@
 - [ ] 6.3 Ajouter les réponses dans le fil avec les chapitres cités, et vérifier par un test que le contexte du rédacteur ne contient aucun échange HRP
 - [ ] 6.4 Ajouter les consignes avec portée, validation et annulation, et vérifier qu'une consigne annulée disparaît du contexte
 - [ ] 6.5 Ajouter l'intervention pendant l'écriture, et vérifier que le texte déjà affiché ne change pas
+- [ ] 6.6 Ajouter le repli et le masquage des notes HRP, et vérifier avec Playwright que seuls les chapitres restent visibles
 
 ## 7. Mobile et serveur
 
@@ -64,6 +68,6 @@
 
 ## Workflow follow-up
 
-- Accepter ADR-0001, ADR-0002, ADR-0003, ADR-0007, ADR-0008 et ADR-0010 avant de commencer.
+- Accepter les ADR-0001, 0002, 0003, 0007, 0008 et 0010 à 0015 avant de commencer.
 - Après l'archivage, reporter les en-têtes selon `docs/tracabilite.md`, puis lancer `sara check` et `adr-check`.
 - Relire les changements `add-skills-and-taste`, `add-story-memory`, `add-creative-team`, `add-scene-images`, `add-voice`, `add-game-mechanics` et `add-book-export` avec ce que cette étape a appris.

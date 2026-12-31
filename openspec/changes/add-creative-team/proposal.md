@@ -2,7 +2,7 @@
 
 ## Why
 
-Un modèle seul doit inventer, choisir, faire parler chaque personnage, rester cohérent et bien écrire en une fois. Il va donc vers l'idée la plus attendue. Une équipe aux rôles séparés peut chercher plus large avec des modèles moins chers, à condition de ne pas débattre et de garder une seule plume.
+Un modèle seul doit inventer, choisir, faire parler chaque personnage, rester cohérent et écrire en une fois. Il prend alors l'idée la plus attendue. Une équipe aux rôles séparés cherche plus large avec des modèles moins chers, sans débat et avec une seule plume.
 
 ## What Changes
 
@@ -12,10 +12,9 @@ Un modèle seul doit inventer, choisir, faire parler chaque personnage, rester c
 - Un modèle réglable par rôle, et des membres créés à partir d'un skill.
 - Une comparaison à l'aveugle entre Solo et Équipe, avec leur coût.
 - Un contrôle de continuité et de réalisme avant l'affichage.
+- Des conditions sur les pistes, proposées par l'équipe et validées par l'utilisateur.
 
-Le contrôle de continuité agit pendant l'écriture. Les tests de `add-story-memory` agissent après, sur le chapitre fini. Les deux utilisent les mêmes attributs.
-
-Hors périmètre : débat entre agents, chapitre écrit à plusieurs mains, note de qualité donnée par un modèle.
+Hors périmètre : débat entre agents, chapitre écrit à plusieurs, note de qualité donnée par un modèle.
 
 ## Capabilities
 
@@ -29,10 +28,11 @@ Hors périmètre : débat entre agents, chapitre écrit à plusieurs mains, note
 
 - `live-unslop`: règles proposées à partir des corrections de l'utilisateur.
 - `out-of-story-mode`: tâches créatives demandées en HRP et protection contre les révélations.
+- `story-graph`: conditions proposées par l'équipe.
 
 ## Impact
 
-- Dépend de `add-story-memory`, archivé.
-- Décision à accepter : ADR-0005.
-- Consommation estimée, pour un contexte de 20 000 tokens et un chapitre de 2 000 : environ 3 fois plus de tokens en rythme Direct, et 4 à 5 fois plus en rythme Soigné. Le cache des providers peut réduire cet écart.
-- `design.md` et `tasks.md` seront écrits après l'étape 2.
+- Dépend de `add-story-memory`, archivé. Le contrôle de continuité agit pendant l'écriture, et les tests de `add-story-memory` après, sur les mêmes attributs.
+- Décisions à accepter : ADR-0005 et ADR-0013.
+- Pour un contexte de 20 000 tokens et un chapitre de 2 000, compter environ 3 fois plus de tokens en rythme Direct, et 4 à 5 fois plus en rythme Soigné. Le cache des providers peut réduire l'écart.
+- `design.md` et `tasks.md` seront écrits au moment de commencer.

@@ -2,7 +2,7 @@
 id: SPEC-0001
 type: spec
 name: Accès à l'app
-justified_by: [ADR-0001]
+justified_by: [ADR-0011]
 ---
 
 # Spec Delta

@@ -2,14 +2,14 @@
 id: SPEC-0007
 type: spec
 name: Écriture d'histoires
-justified_by: [ADR-0001, ADR-0002, ADR-0003]
+justified_by: [ADR-0002, ADR-0003, ADR-0014]
 ---
 
 # Spec Delta
 
 ## Purpose
 
-Permet d'écrire une histoire chapitre par chapitre en dictant la suite, sans jamais perdre de texte, sur ordinateur comme sur téléphone.
+Permet d'écrire une histoire chapitre par chapitre en dictant la suite, sans perdre un paragraphe accepté, sur ordinateur comme sur téléphone.
 
 ## ADDED Requirements
 

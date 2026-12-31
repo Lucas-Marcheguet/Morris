@@ -31,7 +31,7 @@ dictée ─► contexte ─► rédacteur ─► tampon ─► règles ─► ju
 
 ### Contexte
 
-Les skills de style, puis les extraits modèles, passent avant la fiche de l'histoire : ce sont les parties les plus stables, pour le cache des providers.
+Les skills de style, puis les extraits modèles, passent avant la fiche de l'histoire. Ce sont les parties les plus stables, ce qui profite au cache des providers.
 
 ### Données
 
@@ -51,7 +51,7 @@ L'app envoie la règle et les chapitres choisis à une sandbox, qui rend les phr
 
 ### Sécurité
 
-Un skill ne donne aucun pouvoir à un modèle : les modèles de cette étape n'ont aucun outil.
+Les modèles de cette étape n'ont aucun outil. Un skill ne leur donne donc aucun pouvoir.
 
 Un script importé tourne dans une sandbox de vérification :
 

@@ -2,7 +2,7 @@
 
 ## Why
 
-La première étape refuse les clichés d'une liste de départ. Elle ne sait pas encore utiliser les skills d'unslop de la communauté, juger ce qu'une règle ne voit pas, ni apprendre les goûts de l'utilisateur.
+La première étape applique le skill livré avec l'app. Elle n'importe pas les skills de la communauté, ne juge pas ce qu'une règle ne voit pas et n'apprend pas les goûts de l'utilisateur.
 
 ## What Changes
 
@@ -30,5 +30,5 @@ Hors périmètre : fiches de personnages, graphe de mémoire, équipe, images.
 ## Impact
 
 - Dépend de `add-live-writing`, archivé.
-- S'appuie sur les décisions ADR-0002, ADR-0008, ADR-0009 et ADR-0010.
+- S'appuie sur les ADR-0002, 0008, 0009, 0010, 0013 et 0015.
 - Un appel au petit modèle par paragraphe quand le juge est actif.

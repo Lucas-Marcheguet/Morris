@@ -2,7 +2,7 @@
 id: SPEC-0022
 type: spec
 name: Mécaniques de jeu
-justified_by: [ADR-0006, ADR-0009]
+justified_by: [ADR-0006, ADR-0008, ADR-0009, ADR-0013, ADR-0016]
 ---
 
 # Spec Delta
@@ -32,7 +32,7 @@ Une mécanique MUST NOT s'appliquer à une histoire avant que l'utilisateur l'ai
 - **THEN** l'ancienne version reste active jusqu'à la validation de la nouvelle
 
 ### Requirement: Source d'une valeur
-Chaque valeur d'une mécanique MUST pouvoir venir d'un dé, de l'utilisateur ou de l'IA : le dé est facultatif. L'utilisateur MUST pouvoir fixer une source par défaut et la changer au moment de décider. Une valeur de l'IA MUST respecter les limites de la mécanique.
+Chaque valeur d'une mécanique MUST pouvoir venir d'un dé, de l'utilisateur ou de l'IA. Le dé est facultatif. L'utilisateur MUST pouvoir fixer une source par défaut et la changer au moment de décider. Une valeur de l'IA MUST respecter les limites de la mécanique.
 
 #### Scenario: Valeur choisie par l'utilisateur
 - **WHEN** l'utilisateur fixe lui-même les dégâts au lieu de lancer le dé

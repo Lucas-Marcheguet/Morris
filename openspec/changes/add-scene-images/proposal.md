@@ -2,7 +2,7 @@
 
 ## Why
 
-Un fond qui change avec le lieu aide à entrer dans la scène. Une image à chaque message coûterait cher et casserait la cohérence : il faut donc générer seulement quand le décor change, et réutiliser le reste.
+Un fond qui change avec le lieu aide à entrer dans la scène. Une image à chaque message coûterait cher et casserait la cohérence. L'app génère donc une image quand le décor change, puis la réutilise.
 
 ## What Changes
 
@@ -25,12 +25,14 @@ Hors périmètre : vidéo, personnages animés, entraînement de modèles, impor
 
 ### Modified Capabilities
 
-Aucune.
+- `out-of-story-mode`: mode Image et commande `/image`.
+- `story-writing`: images dans l'export.
 
 ## Impact
 
-- Dépend de `add-story-memory` : le lieu, l'heure, les présents et les tenues viennent de l'état de la scène.
+- Dépend de `add-story-memory` pour le lieu, l'heure, les présents et les tenues.
 - Dépend de `add-creative-team` pour les concepts d'image en équipe. En Solo, le directeur artistique travaille seul.
 - Un ou deux appels au petit modèle par image, et un appel à un modèle qui lit les images si le contrôle du résultat est actif.
 - Un stockage de fichiers à choisir pour les images.
-- `design.md` et `tasks.md` seront écrits après l'étape 2.
+- Le VPS ne joint pas un ComfyUI à la maison : le navigateur l'appelle.
+- `design.md` et `tasks.md` seront écrits au moment de commencer.

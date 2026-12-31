@@ -2,7 +2,7 @@
 id: SPEC-0011
 type: spec
 name: Vérifications de l'histoire
-justified_by: [ADR-0006, ADR-0009]
+justified_by: [ADR-0006, ADR-0008, ADR-0009]
 ---
 
 # Spec Delta

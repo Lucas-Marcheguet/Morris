@@ -27,6 +27,6 @@ Aucune.
 ## Impact
 
 - Dépend de `add-story-memory` pour l'état des personnages, et de `add-skills-and-taste` pour les scripts validés.
-- S'appuie sur les décisions ADR-0006, ADR-0008 et ADR-0009.
+- S'appuie sur les ADR-0006, 0008, 0009, 0013 et 0016.
 - Plusieurs appels au modèle pour écrire une mécanique, aucun pour l'exécuter, sauf quand l'IA choisit une valeur.
 - `design.md` et `tasks.md` seront écrits au moment de commencer.

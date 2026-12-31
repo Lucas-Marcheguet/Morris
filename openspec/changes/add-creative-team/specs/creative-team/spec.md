@@ -2,7 +2,7 @@
 id: SPEC-0013
 type: spec
 name: Équipe créative
-justified_by: [ADR-0005]
+justified_by: [ADR-0005, ADR-0013]
 ---
 
 # Spec Delta

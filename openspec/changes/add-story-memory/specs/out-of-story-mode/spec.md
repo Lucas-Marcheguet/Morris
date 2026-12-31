@@ -23,3 +23,16 @@ Quand une précision contredit des chapitres existants, l'app MUST lister les pa
 - **WHEN** l'utilisateur écrit « en fait, ils se sont croisés avant » et que trois passages disent le contraire
 - **THEN** l'app liste ces trois passages
 - **AND** elle propose de les réécrire en variantes ou d'appliquer le changement seulement à la suite
+
+## MODIFIED Requirements
+
+### Requirement: Mode jamais deviné
+L'app MUST NOT changer de mode d'après le contenu du texte. Une commande tapée en début de message, comme `$nom-du-skill`, MUST lancer le skill dans tous les modes et ne pas être traitée comme une dictée.
+
+#### Scenario: Question ambiguë
+- **WHEN** l'utilisateur envoie « Est-ce qu'elle sait ? » en mode Histoire
+- **THEN** l'app traite la phrase comme une dictée
+
+#### Scenario: Commande en mode Histoire
+- **WHEN** l'utilisateur envoie `$vie-hors-champ Siem` en mode Histoire
+- **THEN** le skill se lance et aucun chapitre ne s'écrit

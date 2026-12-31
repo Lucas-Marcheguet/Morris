@@ -9,8 +9,10 @@ context: |
   La génération tourne en tâche de fond sur le serveur et continue sans navigateur.
   Les histoires sont en français. Les dialogues utilisent le tiret cadratin.
   Vocabulaire : « histoire » (le texte), « HRP » (hors de l'histoire), « rédacteur » (le modèle
-  qui écrit), « petit modèle » (celui qui juge, résume et répond en HRP), « équipe » (plusieurs
-  modèles aux rôles séparés), « plume » (le membre de l'équipe qui écrit le texte final).
+  qui écrit), « petit modèle » (celui qui retouche, juge, résume et répond en HRP), « équipe »
+  (plusieurs modèles aux rôles séparés), « plume » (le membre de l'équipe qui écrit le texte
+  final), « sandbox » (conteneur isolé qui exécute le Python), « mécanique » (règle de jeu
+  appliquée par le code).
 
 rules:
   proposal:

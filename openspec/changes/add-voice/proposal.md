@@ -6,7 +6,7 @@ Les histoires se dictent, souvent depuis le téléphone. Parler est plus rapide 
 
 ## What Changes
 
-- Dicter à la voix dans le champ, dans les trois modes.
+- Dicter à la voix dans le champ, quel que soit le mode.
 - Écouter un chapitre, avec reprise là où la lecture s'est arrêtée.
 
 Hors périmètre : conversation vocale en direct, une voix par personnage, clonage de voix.
